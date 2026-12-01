@@ -1,0 +1,35 @@
+name: Publish portfolio archive
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  update-site:
+    if: github.event.release.tag_name == 'site-2026-12-01-v1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download release build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'avn-portfolio-2026-12-01.zip' --dir "$RUNNER_TEMP"
+      - name: Validate and copy site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          unzip -q "$RUNNER_TEMP/avn-portfolio-2026-12-01.zip" -d "$RUNNER_TEMP/site"
+          test -s "$RUNNER_TEMP/site/index.html"
+          test -s "$RUNNER_TEMP/site/portfolio.js"
+          test -s "$RUNNER_TEMP/site/styles.css"
+          cp -a "$RUNNER_TEMP/site/." .
+          test "$(cat CNAME)" = 'avn-design.ru'
+      - name: Commit site
+        run: |
+          git config user.name 'Avn portfolio deploy'
+          git config user.email 'avn-portfolio@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Publish updated portfolio and project copy'
+          git push origin HEAD:main
