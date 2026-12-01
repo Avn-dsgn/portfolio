@@ -692,7 +692,7 @@ button.card, a.card { cursor: pointer; }
     line-height: 1;
     font-weight: 700;
   }
-  .contact-links > div { gap: calc(50 * var(--u)); }
+  .contact-links > div { flex-direction: row; gap: calc(50 * var(--u)); }
 }
 
 @media (600px <= width <= 1279px) {
