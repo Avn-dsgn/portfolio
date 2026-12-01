@@ -1,15 +1,10 @@
 function initGraphicTrail() {
   const config = window.graphicTrailConfig;
-  const section = document.querySelector('.contacts');
-  if (!config || !section) return;
+  const sections = [document.querySelector('.contacts'), document.querySelector('.site-footer')].filter(Boolean);
+  if (!config || !sections.length) return;
 
   const enabled = matchMedia(`(min-width: ${config.minWidth}px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`);
   if (!enabled.matches) return;
-
-  const layer = document.createElement('div');
-  layer.className = 'graphic-trail';
-  layer.setAttribute('aria-hidden', 'true');
-  section.append(layer);
 
   const names = config.groups.flat();
   const sources = new Map(names.map(name => [name, `./assets/trail/${name}.svg`]));
@@ -20,13 +15,30 @@ function initGraphicTrail() {
     image.decode().catch(() => {});
     return image;
   });
-  const slots = Array.from({ length: config.maxVisible }, () => {
-    const element = document.createElement('img');
-    element.alt = '';
-    element.decoding = 'async';
-    layer.append(element);
-    return { element, animation: null, started: 0 };
-  });
+  function attach(section) {
+    const layer = document.createElement('div');
+    layer.className = 'graphic-trail';
+    layer.setAttribute('aria-hidden', 'true');
+    section.append(layer);
+
+    if (section.classList.contains('site-footer')) {
+      const keycaps = section.querySelector('.footer-keycaps');
+      const alignWithKeycaps = () => {
+        const footer = section.getBoundingClientRect();
+        const keys = keycaps.getBoundingClientRect();
+        layer.style.top = `${Math.max(0, keys.top - footer.top)}px`;
+      };
+      alignWithKeycaps();
+      window.addEventListener('resize', alignWithKeycaps, { passive: true });
+    }
+
+    const slots = Array.from({ length: config.maxVisible }, () => {
+      const element = document.createElement('img');
+      element.alt = '';
+      element.decoding = 'async';
+      layer.append(element);
+      return { element, animation: null, started: 0 };
+    });
 
   let inside = false;
   let previous = null;
@@ -44,11 +56,14 @@ function initGraphicTrail() {
   }
 
   function spawn(x, y) {
-    const textBox = section.querySelector('.contacts-content').getBoundingClientRect();
-    const box = section.getBoundingClientRect();
-    const screenX = box.left + x, screenY = box.top + y;
-    if (screenX > textBox.left - config.textClearance && screenX < textBox.right + config.textClearance &&
-        screenY > textBox.top - config.textClearance && screenY < textBox.bottom + config.textClearance) return;
+    const text = section.querySelector('.contacts-content');
+    if (text) {
+      const textBox = text.getBoundingClientRect();
+      const box = layer.getBoundingClientRect();
+      const screenX = box.left + x, screenY = box.top + y;
+      if (screenX > textBox.left - config.textClearance && screenX < textBox.right + config.textClearance &&
+          screenY > textBox.top - config.textClearance && screenY < textBox.bottom + config.textClearance) return;
+    }
 
     const now = performance.now();
     const slot = slots.find(item => !item.animation || item.animation.playState === 'finished') ||
@@ -74,18 +89,25 @@ function initGraphicTrail() {
 
   section.addEventListener('pointerenter', event => {
     if (!enabled.matches || event.pointerType !== 'mouse') return;
+    const box = layer.getBoundingClientRect();
+    if (event.clientY < box.top || event.clientY > box.bottom) return;
     inside = true;
     previous = { x: event.clientX, y: event.clientY };
     distance = 0;
   });
   section.addEventListener('pointermove', event => {
-    if (!inside || !enabled.matches || event.pointerType !== 'mouse') return;
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
     const x = event.clientX, y = event.clientY;
+    const box = layer.getBoundingClientRect();
+    if (x < box.left || x > box.right || y < box.top || y > box.bottom) {
+      if (inside) stop();
+      return;
+    }
+    if (!inside) { inside = true; previous = { x, y }; distance = 0; return; }
     if (!previous) { previous = { x, y }; return; }
     const dx = x - previous.x, dy = y - previous.y;
     const travel = Math.hypot(dx, dy);
     if (!travel) return;
-    const box = section.getBoundingClientRect();
     let next = config.spacing - distance;
     let emitted = 0;
     while (next <= travel && emitted < 3) {
@@ -106,6 +128,9 @@ function initGraphicTrail() {
   }
   section.addEventListener('pointerleave', stop);
   enabled.addEventListener('change', event => { if (!event.matches) stop(); });
+  }
+
+  sections.forEach(attach);
 }
 
 // The project cards and this section are assembled by portfolio.js.
