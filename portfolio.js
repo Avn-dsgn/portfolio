@@ -1,10 +1,10 @@
 const categories = {
-  identity: ["pausa — айдентика кофейни", "antithesis — айдентика бренда одежды", "nura — айдентика чайного бренда", "aeris — айдентика стоматологической клиники", "node — айдентика фестиваля современного искусства", "novabank — айдентика онлайн-банка"],
-  sites: ["halten — интернет-магазин электросамокатов", "aeris — сайт клиники", "boundary — интернет-магазин", "watg — сайт", "yohji yamamoto — интернет-магазин"],
+  identity: ["Pausa — айдентика кофейни", "Antithesis — айдентика бренда одежды", "Nura — айдентика чайного бренда", "Aeris — айдентика стоматологической клиники", "Node — айдентика фестиваля современного искусства", "NovaBank — айдентика онлайн-банка"],
+  sites: ["Halten — интернет-магазин электросамокатов", "Aeris — сайт клиники", "Boundary — интернет-магазин", "WATG — сайт", "Yohji Yamamoto — интернет-магазин"],
   apps: ["NovaBank — приложение для онлайн-банка", "Smile — приложение для онлайн-кинотеатра"],
-  posters: ["node — don't blink", "node — let art happen", "node — festival", "node — art happens between us", "pausa — paws are welcome", "pausa — life sounds better on vinyl", "omniscient", "типографический постер", "baldur", "afterlyfe", "yeat", "lifestyle"],
-  banners: ["магазин в vk и max", "uds seller", "продажи без комиссии", "telegram, vk, max", "свой магазин. своя цена", "свой интернет-магазин бесплатно"],
-  merch: ["uds — футболка, вид сзади", "uds — футболка, вид спереди"],
+  posters: ["Node — don't blink", "Node — let art happen", "Node — festival", "Node — art happens between us", "Pausa — paws are welcome", "Pausa — life sounds better on vinyl", "Omniscient", "Типографический постер", "Baldur", "Afterlyfe", "Yeat", "Lifestyle"],
+  banners: ["Магазин в vk и max", "UDS seller", "Продажи без комиссии", "Telegram, vk, max", "Свой магазин. своя цена", "Свой интернет-магазин бесплатно"],
+  merch: ["UDS — футболка, вид сзади", "UDS — футболка, вид спереди"],
 };
 const captions = {
   identity: [
@@ -15,11 +15,11 @@ const captions = {
     "Nova-bank — айдентика носителей онлайн-банка",
   ],
   sites: [
-    "halten — интернет-магазин электросамокатов",
-    "aeris — лендинг частной стоматологии",
-    "boundary — интернет-магазин ювелирных украшений",
-    "watg — лендинг архитектурной компании",
-    "yy shop — интернет-магазин авангардной одежды",
+    "Halten — интернет-магазин электросамокатов",
+    "Aeris — лендинг частной стоматологии",
+    "Boundary — интернет-магазин ювелирных украшений",
+    "WATG — лендинг архитектурной компании",
+    "YY shop — интернет-магазин авангардной одежды",
   ],
   apps: ["NovaBank — приложение для онлайн-банка", "Smile — приложение для онлайн-кинотеатра"],
   merch: ["Unit 01 — мерч IT-компании", "UDS — фирменная одежда IT-компании"],
@@ -51,7 +51,6 @@ const fullImages = new Map();
 let category = "identity";
 let requestedCategory = category;
 const ready = new Map();
-const allImagesReady = new Map();
 const cardCache = new Map();
 const compactImages = window.matchMedia?.("(max-width: 1279px), (max-width: 1366px) and (pointer: coarse)").matches;
 const darkLayout = true;
@@ -125,9 +124,9 @@ function buildCards(name) {
       const plane = document.createElement("span");
       plane.className = "card-plane";
       art.alt = title;
-      art.loading = "eager";
+      art.loading = index < (compactImages ? 2 : 3) ? "eager" : "lazy";
       art.decoding = "async";
-      art.fetchPriority = name === "identity" || index < 2 ? "high" : "auto";
+      art.fetchPriority = index < (compactImages ? 2 : 3) ? "high" : "auto";
       art.src = darkLayout && key === "home/3"
         ? "./assets/ui/dark/nura-card.png"
         : name === "identity" && !compactImages
@@ -422,9 +421,7 @@ function ensureCards(name) {
   const cards = buildCards(name);
   cardCache.set(name, cards);
   const images = cards.map(card => card.querySelector(".card-plane > img")).filter(image => image instanceof Image);
-  const decoded = images.map(image => image.decode().catch(() => undefined));
-  ready.set(name, Promise.all(decoded.slice(0, compactImages ? 2 : 3)));
-  allImagesReady.set(name, Promise.all(decoded));
+  ready.set(name, Promise.all(images.slice(0, compactImages ? 2 : 3).map(image => image.decode().catch(() => undefined))));
 }
 ensureCards("identity");
 
@@ -463,7 +460,7 @@ if (loader) {
     document.fonts.ready,
     ...heroImages.map(image => image.decode().catch(() => undefined)),
     ...(heroAvatar ? [heroAvatar.decode().catch(() => undefined)] : []),
-    allImagesReady.get("identity"),
+    ready.get("identity"),
   ]);
   Promise.race([readyToShow, new Promise(resolve => setTimeout(resolve, compactImages ? 8000 : 5000))]).then(() => {
     finished = true;
