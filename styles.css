@@ -1809,6 +1809,9 @@ button.card, a.card { cursor: pointer; }
   .site-footer:has(.graphic-trail) .footer-mark,
   .site-footer:has(.graphic-trail) .contact-links { z-index: 2; }
 }
+@media (min-width: 1280px) {
+  .site-footer::before { opacity: 1; -webkit-mask-image: none; mask-image: none; }
+}
 .contacts .graphic-trail img, .site-footer .graphic-trail img { position: absolute; top: 0; left: 0; width: 80px; height: 80px; object-fit: contain; opacity: 0; transform-origin: center; will-change: transform, opacity; }
 .contacts .contacts-content { z-index: 3; }
 @media (max-width: 599px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
