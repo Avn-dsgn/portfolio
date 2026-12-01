@@ -21,15 +21,19 @@ function initGraphicTrail() {
     layer.setAttribute('aria-hidden', 'true');
     section.append(layer);
 
-    if (section.classList.contains('site-footer')) {
-      const keycaps = section.querySelector('.footer-keycaps');
-      const alignWithKeycaps = () => {
-        const footer = section.getBoundingClientRect();
-        const keys = keycaps.getBoundingClientRect();
-        layer.style.top = `${Math.max(0, keys.top - footer.top)}px`;
-      };
-      alignWithKeycaps();
-      window.addEventListener('resize', alignWithKeycaps, { passive: true });
+    // The SVG band is opaque. Keep the trail behind it, and skip spawning
+    // while the pointer crosses its white shape (including the curved edges).
+    const band = section.classList.contains('site-footer')
+      ? new Path2D('M1503.5 0C1036 82 310.5 53 0 0V169.196C310.5 116.196 1036 87.1963 1503.5 169.196V0Z')
+      : null;
+    const bandContext = band ? document.createElement('canvas').getContext('2d') : null;
+    function overBand(x, y) {
+      if (!bandContext) return false;
+      const style = getComputedStyle(section, '::before');
+      const width = parseFloat(style.width), height = parseFloat(style.height);
+      if (!width || !height) return false;
+      const left = parseFloat(style.left) || 0;
+      return bandContext.isPointInPath(band, (x - left) * 1503.5 / width, y * 169.196 / height);
     }
 
     const slots = Array.from({ length: config.maxVisible }, () => {
@@ -56,6 +60,7 @@ function initGraphicTrail() {
   }
 
   function spawn(x, y) {
+    if (overBand(x, y)) return;
     const text = section.querySelector('.contacts-content');
     if (text) {
       const textBox = text.getBoundingClientRect();
