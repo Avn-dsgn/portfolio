@@ -674,11 +674,12 @@ button.card, a.card { cursor: pointer; }
   .footer-keycaps {
     position: absolute;
     display: block;
-    width: calc(571.2 * var(--u));
+    width: calc(672 * var(--u));
     height: auto;
     left: calc(50% - 13 * var(--u));
-    top: calc(262 * var(--u));
+    top: calc(245 * var(--u));
     transform: translateX(-50%);
+    filter: saturate(1.08);
   }
   .footer-mark {
     top: calc(71.5 * var(--u));
