@@ -1,0 +1,20 @@
+/* Shared hand-drawn underline for ordinary text links. */
+.drawn-link { position: relative; text-decoration: none; }
+.drawn-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.49em;
+  height: .48em;
+  background: url("./assets/ui/dark/underline-stroke.svg") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path .23s cubic-bezier(.55, 0, .8, .35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .drawn-link:hover { opacity: 1; color: inherit; }
+  .drawn-link:hover::after { clip-path: inset(0 0 0 0); transition-duration: .31s; transition-timing-function: cubic-bezier(.2, .72, .32, 1); }
+}
+.drawn-link:focus-visible::after { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .drawn-link::after { transition: none; } }

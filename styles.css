@@ -154,12 +154,12 @@ main::before {
   cursor: pointer;
 }
 /* Match each capsule's full width in the SVG, including its outer curved edge. */
-.tabs button:nth-child(1) { --pill-left: 0; --pill-width: 100.271; }
-.tabs button:nth-child(2) { --pill-left: 100.271; --pill-width: 70.135; }
-.tabs button:nth-child(3) { --pill-left: 170.406; --pill-width: 100.819; }
-.tabs button:nth-child(4) { --pill-left: 271.225; --pill-width: 78.902; }
-.tabs button:nth-child(5) { --pill-left: 350.127; --pill-width: 81.094; }
-.tabs button:nth-child(6) { --pill-left: 431.221; --pill-width: 71.779; }
+.tabs button:nth-of-type(1) { --pill-left: 0; --pill-width: 100.271; }
+.tabs button:nth-of-type(2) { --pill-left: 100.271; --pill-width: 70.135; }
+.tabs button:nth-of-type(3) { --pill-left: 170.406; --pill-width: 100.819; }
+.tabs button:nth-of-type(4) { --pill-left: 271.225; --pill-width: 78.902; }
+.tabs button:nth-of-type(5) { --pill-left: 350.127; --pill-width: 81.094; }
+.tabs button:nth-of-type(6) { --pill-left: 431.221; --pill-width: 71.779; }
 .tabs.has-tabs button { background: transparent; }
 .tabs button[aria-selected="true"] {
   color: #fff;
@@ -258,9 +258,7 @@ button.card, a.card { cursor: pointer; }
 }
 .contact-links > div { display: flex; gap: calc(50 * var(--u)); }
 .contact-links > div:first-child > a:first-child {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: .35em;
+  text-decoration: none;
 }
 .preview {
   position: fixed;
@@ -286,7 +284,7 @@ button.card, a.card { cursor: pointer; }
 .preview-counter { display: grid; place-items: center; min-height: 34px; font-size: 12px; }
 @media (max-height: 550px) { .preview-stage { height: 60dvh; } }
 
-@media (600px <= width <= 1279px), (600px <= width <= 1366px) and (pointer: coarse) {
+@media (600px <= width <= 1279px) {
   :root { --gutter: clamp(12px, 1.5vw, 18px); }
   main { --contacts-top: 160px; --glow-bottom: 800px; }
 
@@ -348,7 +346,7 @@ button.card, a.card { cursor: pointer; }
 }
 
 @media (960px <= width <= 1279px) and (orientation: landscape),
-       (960px <= width <= 1366px) and (orientation: landscape) and (pointer: coarse) {
+       (960px <= width <= 1279px) and (orientation: landscape) and (pointer: coarse) {
   .works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -370,7 +368,7 @@ button.card, a.card { cursor: pointer; }
   .contact-links a { display: block; align-content: center; min-height: 28px; }
 }
 
-@media (width <= 1279px), (width <= 1366px) and (pointer: coarse) {
+@media (width <= 1279px) {
   main { isolation: auto; overflow: visible; }
   main::before { display: none; }
   .hero { background: radial-gradient(ellipse 150% 78% at 50% 120%, #4070ff 44%, rgba(64, 112, 255, .75) 60%, rgba(64, 112, 255, .28) 80%, transparent 100%) #fff; }
@@ -689,7 +687,7 @@ button.card, a.card { cursor: pointer; }
   .contact-links > div { gap: calc(50 * var(--u)); }
 }
 
-@media (600px <= width <= 1279px), (600px <= width <= 1366px) and (pointer: coarse) {
+@media (600px <= width <= 1279px) {
   :root {
     --accent: #4577ff;
     --ink: #fff;
@@ -880,7 +878,7 @@ button.card, a.card { cursor: pointer; }
 }
 
 @media (960px <= width <= 1279px) and (orientation: landscape),
-       (960px <= width <= 1366px) and (orientation: landscape) and (pointer: coarse) {
+       (960px <= width <= 1279px) and (orientation: landscape) and (pointer: coarse) {
   .works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contact-links { inset-inline: clamp(25px, 5vw, 80px); }
 }
@@ -907,7 +905,7 @@ button.card, a.card { cursor: pointer; }
   pointer-events: none;
 }
 
-@media (min-width: 1280px) and (pointer: fine) {
+@media (min-width: 1280px) {
   .card-caption {
     opacity: 0;
     transform: translateY(8px);
@@ -1109,7 +1107,7 @@ button.card, a.card { cursor: pointer; }
 /* Desktop composition from Figma 200:2032. The existing tablet and phone
    canvases remain independent of these rules. */
 .hero-nav, .hero-cta, .hero-decor, .hero-marquee { display: none; }
-@media (min-width: 1280px) and (pointer: fine) {
+@media (min-width: 1280px) {
   :root { font-family: "Golos Text", Arial, sans-serif; --small-weight: 500; }
   .hero { min-height: 0; }
   .hero-nav {
@@ -1129,6 +1127,7 @@ button.card, a.card { cursor: pointer; }
     left: calc(50% - 166.5 * var(--u));
     width: calc(333 * var(--u));
     height: calc(331 * var(--u));
+    transform: none;
     translate: var(--hero-move-x, 0px) var(--hero-move-y, 0px);
   }
   .intro-stack {
@@ -1367,7 +1366,7 @@ button.card, a.card { cursor: pointer; }
 }
 
 /* Tablet adapts the current dark desktop composition without enlarging the avatar. */
-@media (600px <= width <= 1279px), (600px <= width <= 1366px) and (pointer: coarse) {
+@media (600px <= width <= 1279px) {
   :root { font-family: "Golos Text", Arial, sans-serif; --small-weight: 500; }
   .hero {
     --star-size: clamp(1450px, 210vw, 2050px);
@@ -1507,7 +1506,7 @@ button.card, a.card { cursor: pointer; }
 }
 
 @media (600px <= width <= 1279px) and (orientation: landscape),
-       (600px <= width <= 1366px) and (orientation: landscape) and (pointer: coarse) {
+       (600px <= width <= 1279px) and (orientation: landscape) and (pointer: coarse) {
   .hero { --art-size: clamp(740px, 85vw, 900px); --art-center-y: clamp(290px, 45svh, 350px); }
   .intro-stack { top: calc(var(--art-center-y) + var(--art-size) * .16); width: min(550px, calc(100% - 32px)); }
   .intro { font-size: clamp(13px, 1.15vw, 15px); line-height: 1.08; }
@@ -1698,4 +1697,104 @@ button.card, a.card { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .card-plane { transform: none !important; }
   .works .card .card-caption { transition: none; }
+}
+
+/* The updated Figma hero uses the exported vector and head at every width. */
+@media (min-width: 1280px) {
+  .hero::before {
+    left: 50%;
+    top: 50%;
+    width: calc(1501 * var(--u));
+    height: calc(713.334 * var(--u));
+    aspect-ratio: auto;
+    background: url("./assets/ui/dark/hero-vector-blue.svg") center / 100% 100% no-repeat;
+    transform: translate(-50%, -50%);
+  }
+  .hero::after {
+    width: calc(333 * var(--u));
+    background-image: url("./assets/ui/dark/hero-head-beanie.png");
+  }
+}
+
+/* The SVG blue fill stays behind the labels; the white capsules never move. */
+.tabs.is-liquid { isolation: isolate; }
+.tabs.is-liquid .tab-liquid {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask: url("./assets/ui/dark/tabs.svg") center / 100% 100% no-repeat;
+  mask: url("./assets/ui/dark/tabs.svg") center / 100% 100% no-repeat;
+}
+.tabs.is-liquid .tab-liquid svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.tabs.is-liquid .tab-liquid-base { display: none; }
+.tabs.is-liquid button { z-index: 2; color: #464646; border-color: transparent; background: transparent !important; }
+.tabs.is-liquid button[aria-selected="true"] { color: #464646; }
+.tabs.is-liquid button.liquid-text { color: #fff !important; }
+@media (width < 600px) {
+  .tabs.is-liquid .tab-liquid { -webkit-mask: none; mask: none; }
+  .tabs.is-liquid .tab-liquid-base { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tabs.is-liquid .tab-liquid { z-index: 1; }
+  .tabs.is-liquid button { z-index: 2; }
+}
+.contact-links .drawn-link { width: max-content; }
+.contact-links > div + div .drawn-link { margin-left: auto; }
+@media (600px <= width < 1280px) {
+  .hero { --head-size: clamp(300px, 36vw, 355px); --head-top: clamp(175px, calc(50svh - 230px), 235px); }
+  .hero::before {
+    left: 50%;
+    top: 50%;
+    width: max(1100px, 118vw);
+    height: auto;
+    aspect-ratio: 1501 / 713.334;
+    background: url("./assets/ui/dark/hero-vector-blue.svg") center / 100% 100% no-repeat;
+    transform: translate(-50%, -50%);
+  }
+  .hero::after {
+    top: var(--head-top);
+    width: var(--head-size);
+    height: var(--head-size);
+    aspect-ratio: auto;
+    background-image: url("./assets/ui/dark/hero-head-beanie.png");
+  }
+  .intro-stack { top: calc(var(--head-top) + var(--head-size) + 13px); }
+  .note-ai .hand-note { left: 12%; top: calc(var(--head-top) - 60px); }
+  .note-ai .hero-chip { left: 14%; top: calc(var(--head-top) - 7px); }
+  .note-years .hand-note { right: 12%; top: calc(var(--head-top) - 18px); }
+  .note-years .hero-chip { right: 8%; top: calc(var(--head-top) + 42px); }
+  .note-open .hand-note { left: 5%; top: calc(var(--head-top) + var(--head-size) * .61); }
+  .note-open .hero-chip { left: 5%; top: calc(var(--head-top) + var(--head-size) * .82); }
+  .contacts { min-height: 390px; }
+  .signature img:first-child { top: 0; }
+  .signature img + img { top: 142px; }
+  .contacts-content { top: calc(min(70vw, 578px) * .32); }
+}
+@media (width < 600px) {
+  .hero::before {
+    left: 50%;
+    top: calc(var(--art-center-y) + 28px);
+    width: max(880px, 205vw);
+    height: auto;
+    aspect-ratio: 1501 / 713.334;
+    background: url("./assets/ui/dark/hero-vector-blue.svg") center / 100% 100% no-repeat;
+    transform: translate(-50%, -50%);
+  }
+  .hero::after {
+    width: calc(var(--art-size) * .334);
+    top: calc(var(--art-center-y) - var(--art-size) * .169);
+    background-image: url("./assets/ui/dark/hero-head-beanie.png");
+  }
+}
+@media (width < 390px) {
+  .note-open .hero-chip {
+    top: calc(var(--art-center-y) + 78px + clamp(0px, 156px - 40vw, 28px));
+  }
+}
+
+.contacts .graphic-trail { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.contacts .graphic-trail img { position: absolute; top: 0; left: 0; width: 80px; height: 80px; object-fit: contain; opacity: 0; transform-origin: center; will-change: transform, opacity; }
+.contacts .contacts-content { z-index: 3; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .contacts .graphic-trail { display: none; }
 }

@@ -50,6 +50,7 @@ a:hover { color: #fff; }
   background: url("../assets/ui/dark/cta-arrow.svg") center / contain no-repeat;
   transform: rotate(-135deg);
 }
+.case-back.drawn-link::after { left: calc(20 * var(--case-u)); }
 .case-copy { margin-top: calc(27.766 * var(--case-u)); }
 .case-copy h1 {
   margin-bottom: calc(10 * var(--case-u));
@@ -113,6 +114,7 @@ a:hover { color: #fff; }
   .case-info { position: static; }
   .case-back { gap: 9px; min-height: 24px; font-size: 13px; }
   .case-back::before { width: 11px; height: 11px; }
+  .case-back.drawn-link::after { left: 20px; }
   .case-copy { margin-top: 28px; max-width: 620px; }
   .case-copy h1 { font-size: clamp(20px, 3vw, 26px); line-height: 1.2; margin-bottom: 12px; }
   .case-copy > p, .case-copy > section { margin-bottom: 16px; }

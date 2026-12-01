@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="description" content="Руслан Аверин — digital-дизайнер. Айдентика, сайты и визуальные коммуникации.">
   <meta name="theme-color" content="#191919">
   <title>Руслан Аверин — digital designer</title>
@@ -35,8 +36,9 @@
   </style>
   <link rel="preload" href="./assets/fonts/jetbrains-mono.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/fonts/unbounded.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=55">
-  <link rel="preload" as="image" href="./assets/ui/dark/avatar.png">
+  <link rel="stylesheet" href="./styles.css?v=61">
+  <link rel="stylesheet" href="./link-underline.css?v=2">
+  <link rel="preload" as="image" href="./assets/ui/dark/hero-head-beanie.png">
   <link rel="preload" as="image" href="./assets/thumbs-small/home/1.jpg" media="(max-width: 1279px)">
   <link rel="preload" as="image" href="./assets/thumbs-small/home/2.jpg" media="(max-width: 1279px)">
   <link rel="preload" as="image" href="./assets/thumbs-small/home/3.jpg" media="(max-width: 1279px)">
@@ -44,17 +46,20 @@
   <link rel="preload" as="image" href="./assets/thumbs-small/home/5.jpg" media="(max-width: 1279px)">
   <link rel="preload" as="image" href="./assets/thumbs-small/home/6.jpg?v=6" media="(max-width: 1279px)">
   <script src="./assets.js?v=6" defer></script>
-  <script src="./portfolio.js?v=38" defer></script>
+  <script src="./graphic-trail-config.js?v=2" defer></script>
+  <script src="./portfolio.js?v=42" defer></script>
+  <script src="./tab-liquid.js?v=5" defer></script>
+  <script src="./graphic-trail.js?v=1" defer></script>
 </head>
 <body>
   <div id="site-loader" role="status" aria-label="Загружается портфолио"><span class="site-loader-percent" aria-hidden="true">0%</span></div>
   <main id="home">
     <section class="hero" aria-labelledby="wordmark">
-      <nav class="hero-nav" aria-label="Навигация"><a href="#projects">работы</a><a href="#contacts">контакты</a></nav>
+      <nav class="hero-nav" aria-label="Навигация"><a class="drawn-link" href="#projects">работы</a><a class="drawn-link" href="#contacts">контакты</a></nav>
       <header class="hero-header">
         <div class="hero-header-left">
           <picture><img src="./assets/ui/dark/header-logo.svg" width="66" height="13" alt="avn"></picture>
-          <a href="https://t.me/ruslan_avn">написать в тг</a>
+          <a class="drawn-link" href="https://t.me/ruslan_avn">написать в тг</a>
         </div>
         <div class="intro-stack"><p class="intro"><span class="intro-desktop">создаю айдентику, сайты и&nbsp;визуальные коммуникации. комплексно работаю над&nbsp;проектами от&nbsp;идеи и&nbsp;концепта до&nbsp;работы с&nbsp;кодом и&nbsp;реализации.</span><span class="intro-tablet">создаю айдентику, сайты и&nbsp;визуальные коммуникации. работаю над&nbsp;проектами от&nbsp;идеи до&nbsp;кода и&nbsp;реализации.</span><span class="intro-mobile">создаю айдентику, сайты, визуальные&nbsp;коммуникации. веду проекты целиком: от&nbsp;идеи и&nbsp;концепта до&nbsp;кода и&nbsp;реализации.</span><span class="intro-mobile-small">делаю айдентику и&nbsp;сайты. веду проекты от&nbsp;идеи до&nbsp;кода и&nbsp;реализации.</span></p><a class="hero-cta" href="https://t.me/ruslan_avn">написать в тг <span aria-hidden="true">↗</span></a><a class="tablet-contact" href="https://t.me/ruslan_avn">написать в тг</a></div>
       </header>
@@ -86,14 +91,14 @@
       <img class="footer-keycaps" src="./assets/ui/dark/keycaps.png" width="672" height="224" alt="Четыре клавиши с дизайнерскими символами" loading="eager">
       <div class="contact-links">
         <div>
-          <a href="https://t.me/ruslan_avn">написать в тг</a>
-          <a href="https://disk.yandex.ru/i/ddgVa3xxKmdRng" target="_blank" rel="noopener">открыть cv</a>
-          <a href="mailto:averinruslan917@gmail.com">написать на почту</a>
+          <a class="drawn-link" href="https://t.me/ruslan_avn">написать в тг</a>
+          <a class="drawn-link" href="https://disk.yandex.ru/i/ddgVa3xxKmdRng" target="_blank" rel="noopener">открыть cv</a>
+          <a class="drawn-link" href="mailto:averinruslan917@gmail.com">написать на почту</a>
         </div>
         <div>
-          <a href="https://dprofile.ru/averinruslan">кейсы на dprofile</a>
-          <a href="https://www.behance.net/ruslan_averin">кейсы на behance</a>
-          <a href="https://t.me/design_avn">тг канал</a>
+          <a class="drawn-link" href="https://dprofile.ru/averinruslan">кейсы на dprofile</a>
+          <a class="drawn-link" href="https://www.behance.net/ruslan_averin">кейсы на behance</a>
+          <a class="drawn-link" href="https://t.me/design_avn">тг канал</a>
         </div>
       </div>
     </footer>

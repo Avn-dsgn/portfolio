@@ -251,10 +251,12 @@ function renderRoute() {
 }
 
 async function selectCategory(next) {
+  if (next !== category) document.querySelector('.tabs')?.dispatchEvent(new CustomEvent('tabflow', { detail: { to: next } }));
   requestedCategory = next;
   if (next === category && works.children.length) return;
   for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.category === next));
   // Keep the previous cards until the first visible row is decoded.
+  ensureCards(next);
   await ready.get(next);
   if (requestedCategory !== next) return;
   category = next;
@@ -414,9 +416,9 @@ const cursorMedia = window.matchMedia("(min-width: 1280px) and (hover: hover) an
   });
 }
 
-// Each gallery image is requested and decoded once. Tab switches move its
-// existing card node, so a fresh image request cannot flash a white tile.
-for (const name of Object.keys(categories)) {
+// Build a category on its first visit. Reuse its decoded cards on later visits.
+function ensureCards(name) {
+  if (cardCache.has(name)) return;
   const cards = buildCards(name);
   cardCache.set(name, cards);
   const images = cards.map(card => card.querySelector(".card-plane > img")).filter(image => image instanceof Image);
@@ -424,6 +426,7 @@ for (const name of Object.keys(categories)) {
   ready.set(name, Promise.all(decoded.slice(0, compactImages ? 2 : 3)));
   allImagesReady.set(name, Promise.all(decoded));
 }
+ensureCards("identity");
 
 preview.addEventListener("click", (event) => {
   if (event.target === preview) preview.close();
@@ -455,12 +458,12 @@ if (loader) {
   requestAnimationFrame(countUp);
   const heroImages = Array.from(document.querySelectorAll(".hero img"));
   const heroAvatar = darkLayout ? new Image() : null;
-  if (heroAvatar) heroAvatar.src = "./assets/ui/dark/avatar.png";
+  if (heroAvatar) heroAvatar.src = "./assets/ui/dark/hero-head-beanie.png";
   const readyToShow = Promise.all([
     document.fonts.ready,
     ...heroImages.map(image => image.decode().catch(() => undefined)),
     ...(heroAvatar ? [heroAvatar.decode().catch(() => undefined)] : []),
-    compactImages ? Promise.all(allImagesReady.values()) : allImagesReady.get("identity"),
+    allImagesReady.get("identity"),
   ]);
   Promise.race([readyToShow, new Promise(resolve => setTimeout(resolve, compactImages ? 8000 : 5000))]).then(() => {
     finished = true;

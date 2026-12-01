@@ -1,0 +1,114 @@
+function initGraphicTrail() {
+  const config = window.graphicTrailConfig;
+  const section = document.querySelector('.contacts');
+  if (!config || !section) return;
+
+  const enabled = matchMedia(`(min-width: ${config.minWidth}px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`);
+  if (!enabled.matches) return;
+
+  const layer = document.createElement('div');
+  layer.className = 'graphic-trail';
+  layer.setAttribute('aria-hidden', 'true');
+  section.append(layer);
+
+  const names = config.groups.flat();
+  const sources = new Map(names.map(name => [name, `./assets/trail/${name}.svg`]));
+  // Prime the browser's image cache once; pointer movement never fetches a file.
+  const preload = names.map(name => {
+    const image = new Image();
+    image.src = sources.get(name);
+    image.decode().catch(() => {});
+    return image;
+  });
+  const slots = Array.from({ length: config.maxVisible }, () => {
+    const element = document.createElement('img');
+    element.alt = '';
+    element.decoding = 'async';
+    layer.append(element);
+    return { element, animation: null, started: 0 };
+  });
+
+  let inside = false;
+  let previous = null;
+  let distance = 0;
+  let sequence = 0;
+  let lastName = '';
+  const random = (low, high) => low + Math.random() * (high - low);
+
+  function pickShape() {
+    const group = config.groups[sequence++ % config.groups.length];
+    let name = group[Math.floor(Math.random() * group.length)];
+    if (name === lastName) name = group[(group.indexOf(name) + 1) % group.length];
+    lastName = name;
+    return name;
+  }
+
+  function spawn(x, y) {
+    const textBox = section.querySelector('.contacts-content').getBoundingClientRect();
+    const box = section.getBoundingClientRect();
+    const screenX = box.left + x, screenY = box.top + y;
+    if (screenX > textBox.left - config.textClearance && screenX < textBox.right + config.textClearance &&
+        screenY > textBox.top - config.textClearance && screenY < textBox.bottom + config.textClearance) return;
+
+    const now = performance.now();
+    const slot = slots.find(item => !item.animation || item.animation.playState === 'finished') ||
+      slots.reduce((oldest, item) => item.started < oldest.started ? item : oldest);
+    slot.animation?.cancel();
+    slot.started = now;
+    const name = pickShape();
+    const size = sequence % 8 === 0 ? config.largeSize : random(...config.size);
+    const turn = random(-config.maxTurn, config.maxTurn);
+    const driftX = random(-9, 9), driftY = random(-9, 9);
+    slot.element.src = sources.get(name);
+    slot.element.style.width = `${size.toFixed(1)}px`;
+    slot.element.style.height = `${size.toFixed(1)}px`;
+    slot.element.style.left = `${x.toFixed(1)}px`;
+    slot.element.style.top = `${y.toFixed(1)}px`;
+    slot.animation = slot.element.animate([
+      { opacity: 0, transform: `translate3d(-50%, -50%, 0) rotate(${turn - 8}deg) scale(.3)`, offset: 0 },
+      { opacity: .94, transform: `translate3d(-50%, -50%, 0) rotate(${turn}deg) scale(1)`, offset: .2 },
+      { opacity: .88, transform: `translate3d(calc(-50% + ${driftX * .5}px), calc(-50% + ${driftY * .5}px), 0) rotate(${turn + 4}deg) scale(1)`, offset: .65 },
+      { opacity: 0, transform: `translate3d(calc(-50% + ${driftX}px), calc(-50% + ${driftY}px), 0) rotate(${turn + 8}deg) scale(.58)`, offset: 1 },
+    ], { duration: random(...config.lifetime), easing: 'cubic-bezier(.18,.72,.3,1)', fill: 'none' });
+  }
+
+  section.addEventListener('pointerenter', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    inside = true;
+    previous = { x: event.clientX, y: event.clientY };
+    distance = 0;
+  });
+  section.addEventListener('pointermove', event => {
+    if (!inside || !enabled.matches || event.pointerType !== 'mouse') return;
+    const x = event.clientX, y = event.clientY;
+    if (!previous) { previous = { x, y }; return; }
+    const dx = x - previous.x, dy = y - previous.y;
+    const travel = Math.hypot(dx, dy);
+    if (!travel) return;
+    const box = section.getBoundingClientRect();
+    let next = config.spacing - distance;
+    let emitted = 0;
+    while (next <= travel && emitted < 3) {
+      const pointX = previous.x + dx * next / travel - box.left;
+      const pointY = previous.y + dy * next / travel - box.top;
+      if (pointX >= 0 && pointY >= 0 && pointX <= box.width && pointY <= box.height) spawn(pointX, pointY);
+      next += config.spacing;
+      emitted++;
+    }
+    distance = emitted === 3 ? 0 : (distance + travel) % config.spacing;
+    previous = { x, y };
+  }, { passive: true });
+  function stop() {
+    inside = false;
+    previous = null;
+    distance = 0;
+    for (const slot of slots) if (slot.animation?.playState === 'running') slot.animation.playbackRate = 4;
+  }
+  section.addEventListener('pointerleave', stop);
+  enabled.addEventListener('change', event => { if (!event.matches) stop(); });
+}
+
+// The project cards and this section are assembled by portfolio.js.
+// Initialise after all deferred scripts have had a chance to populate the page.
+if (document.readyState === 'complete') initGraphicTrail();
+else window.addEventListener('load', initGraphicTrail, { once: true });
