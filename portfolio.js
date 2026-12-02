@@ -27,6 +27,8 @@ const captions = {
 
 const assets = window.portfolioAssets ?? {};
 const siteLinks = {
+  "sites/1": "https://www.behance.net/gallery/252178707/HALTEN",
+  "sites/2": "https://aeris-dental.site/",
   "sites/3": "https://dprofile.ru/case/190820/boundary-e-commerce",
   "sites/4": "https://watg-architects.webflow.io/",
   "sites/5": "https://www.behance.net/gallery/216409393/Yohji-Yamamoto-Shop-E-commerce-Website",
@@ -35,7 +37,6 @@ const detailPages = {
   "home/1": "pausa", "home/2": "antithesis", "home/3": "nura",
   "home/4": "aeris", "home/5": "node", "home/6": "novabank",
   "apps/1": "novabank_app", "apps/2": "smile_app",
-  "sites/1": "halten", "sites/2": "aeris_site",
   "merch/1": "unit01", "merch/2": "uds",
 };
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
