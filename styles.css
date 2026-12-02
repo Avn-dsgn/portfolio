@@ -1603,7 +1603,8 @@ button.card, a.card { cursor: pointer; }
   :root { font-family: "Golos Text", Arial, sans-serif; }
   .hero {
     --art-size: clamp(752px, 198vw, 898px);
-    --art-center-y: clamp(255px, calc(var(--mobile-hero-height, 760px) * .41 - 45px), 345px);
+    --art-center-y: clamp(190px, calc(var(--mobile-hero-height, 760px) * .6 - 190px), 345px);
+    height: max(590px, var(--mobile-hero-height, 760px));
   }
   .hero-nav {
     display: flex;
@@ -1627,7 +1628,7 @@ button.card, a.card { cursor: pointer; }
     align-items: center;
     transform: translateX(-50%);
   }
-  .intro { font-size: clamp(12px, 3.25vw, 14px); line-height: 1.16; letter-spacing: 0; text-align: center; text-align-last: center; }
+  .intro { font-size: 13px; line-height: 1.35; letter-spacing: 0; text-align: center; text-align-last: center; }
   .intro-desktop { display: none; }
   .intro-mobile { display: inline; }
   .hero-cta {
@@ -1679,10 +1680,6 @@ button.card, a.card { cursor: pointer; }
   .contacts-content, .contact-links { font-family: "Golos Text", Arial, sans-serif; font-weight: 500; }
   .contacts .signature { z-index: 1; }
   .contacts .contacts-content { z-index: 3; }
-}
-@media (width < 600px) and (max-height: 700px) {
-  .hero { --art-center-y: 245px; }
-  .intro-stack { top: calc(var(--art-center-y) + 145px); }
 }
 @media (width < 360px) {
   .intro-mobile { display: none; }
