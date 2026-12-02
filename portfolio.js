@@ -116,7 +116,7 @@ function buildCards(name) {
   return categories[name].map((title, index) => {
     const key = source + "/" + (index + 1);
     const art = assets[key] ? new Image() : null;
-    const detailUrl = detailPages[key] ? `./cases/${detailPages[key]}.html` : null;
+    const detailUrl = detailPages[key] ? `./cases/${detailPages[key]}` : null;
     const externalUrl = siteLinks[key];
     const card = document.createElement(detailUrl || externalUrl ? "a" : art ? "button" : "div");
     card.className = "card";
