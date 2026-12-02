@@ -110,7 +110,7 @@ a:hover { color: #fff; }
   overflow: hidden;
   width: 100%;
   aspect-ratio: 450 / 563;
-  border-radius: calc(10 * var(--case-u));
+  border-radius: 10px;
 }
 .case-gallery .case-image img {
   position: absolute;
@@ -136,7 +136,7 @@ a:hover { color: #fff; }
   .case-full-link span[aria-hidden] { width: 10px; height: 10px; }
   .case-meta { grid-template-columns: 100px minmax(0, 1fr); gap: 8px 16px; padding-top: 14px; }
   .case-gallery { width: 100%; margin-top: 36px; gap: 12px; }
-  .case-gallery .case-image { border-radius: 8px; }
+  .case-gallery .case-image { border-radius: 10px; }
 }
 @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
   html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
