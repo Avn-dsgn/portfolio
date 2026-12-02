@@ -1831,3 +1831,8 @@ button.card, a.card { cursor: pointer; }
   .hero-marquee-track span { position: relative; flex: none; width: clamp(147px, 14vw, 200px); padding-left: var(--gutter); }
   .hero-marquee-track b { position: absolute; right: 10px; font-size: .85em; font-weight: 400; }
 }
+
+/* Artwork shares one radius at every breakpoint; the moving plane clips all four corners. */
+.works .card { border-radius: 10px; }
+.card-plane { border-radius: inherit; }
+.preview-image { border-radius: 10px; }
