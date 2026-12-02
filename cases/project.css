@@ -72,8 +72,11 @@ a:hover { color: #fff; }
   border-radius: 999px;
   color: #fff;
   line-height: 1.2;
+  transition: background-color .3s cubic-bezier(.22, 1, .36, 1), border-color .3s cubic-bezier(.22, 1, .36, 1), transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .case-full-link:hover { border-color: #4577ff; background: #4577ff; color: #fff; }
+.case-full-link:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .case-full-link { transition: none; } }
 .case-full-link span[aria-hidden] {
   display: block;
   flex: none;

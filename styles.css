@@ -1603,7 +1603,7 @@ button.card, a.card { cursor: pointer; }
   :root { font-family: "Golos Text", Arial, sans-serif; }
   .hero {
     --art-size: clamp(752px, 198vw, 898px);
-    --art-center-y: clamp(190px, calc(var(--mobile-hero-height, 760px) * .6 - 190px), 345px);
+    --art-center-y: clamp(200px, calc(var(--mobile-hero-height, 760px) * .6 - 180px), 355px);
     height: max(590px, var(--mobile-hero-height, 760px));
   }
   .hero-nav {
@@ -1798,19 +1798,36 @@ button.card, a.card { cursor: pointer; }
   }
 }
 
-.contacts .graphic-trail { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
-.site-footer .graphic-trail { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
-.footer-keycaps { z-index: 2; }
-@media (min-width: 600px) {
-  .site-footer:has(.graphic-trail)::before { z-index: 1; }
-  .site-footer:has(.graphic-trail) .footer-mark,
-  .site-footer:has(.graphic-trail) .contact-links { z-index: 2; }
-}
+#home-footer { position: relative; isolation: isolate; }
+#home-footer .contacts, #home-footer .site-footer { z-index: auto; }
+#home-footer .graphic-trail { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+#home-footer .site-footer::before { z-index: 2; }
+#home-footer .site-footer .footer-mark,
+#home-footer .site-footer .contact-links,
+#home-footer .site-footer .footer-keycaps,
+#home-footer .contacts .contacts-content { z-index: 3; }
 @media (min-width: 1280px) {
   .site-footer::before { opacity: 1; -webkit-mask-image: none; mask-image: none; }
 }
-.contacts .graphic-trail img, .site-footer .graphic-trail img { position: absolute; top: 0; left: 0; width: 80px; height: 80px; object-fit: contain; opacity: 0; transform-origin: center; will-change: transform, opacity; }
-.contacts .contacts-content { z-index: 3; }
+#home-footer .graphic-trail img { position: absolute; top: 0; left: 0; width: 80px; height: 80px; object-fit: contain; opacity: 0; transform-origin: center; will-change: transform, opacity; }
 @media (max-width: 599px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .contacts .graphic-trail, .site-footer .graphic-trail { display: none; }
+  #home-footer .graphic-trail { display: none; }
+}
+
+@media (width < 1280px) {
+  .hero-marquee {
+    display: block;
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: clamp(20px, 2vw, 26px);
+    overflow: hidden;
+    background: #4577ff;
+    color: #fff;
+    font: 500 clamp(13px, 1.3vw, 17px)/clamp(20px, 2vw, 26px) "Golos Text", Arial, sans-serif;
+    white-space: nowrap;
+  }
+  .hero-marquee-track { display: flex; width: max-content; }
+  .hero-marquee-track span { position: relative; flex: none; width: clamp(147px, 14vw, 200px); padding-left: var(--gutter); }
+  .hero-marquee-track b { position: absolute; right: 10px; font-size: .85em; font-weight: 400; }
 }

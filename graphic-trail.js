@@ -1,7 +1,8 @@
 function initGraphicTrail() {
   const config = window.graphicTrailConfig;
-  const sections = [document.querySelector('.contacts'), document.querySelector('.site-footer')].filter(Boolean);
-  if (!config || !sections.length) return;
+  const section = document.querySelector('#home-footer');
+  const footer = section?.querySelector('.site-footer');
+  if (!config || !section || !footer) return;
 
   const enabled = matchMedia(`(min-width: ${config.minWidth}px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`);
   if (!enabled.matches) return;
@@ -15,25 +16,35 @@ function initGraphicTrail() {
     image.decode().catch(() => {});
     return image;
   });
-  function attach(section) {
     const layer = document.createElement('div');
-    layer.className = 'graphic-trail';
+    layer.className = 'graphic-trail home-trail';
     layer.setAttribute('aria-hidden', 'true');
     section.append(layer);
 
     // The SVG band is opaque. Keep the trail behind it, and skip spawning
     // while the pointer crosses its white shape (including the curved edges).
-    const band = section.classList.contains('site-footer')
-      ? new Path2D('M1503.5 0C1036 82 310.5 53 0 0V169.196C310.5 116.196 1036 87.1963 1503.5 169.196V0Z')
-      : null;
-    const bandContext = band ? document.createElement('canvas').getContext('2d') : null;
+    const band = new Path2D('M1503.5 0C1036 82 310.5 53 0 0V169.196C310.5 116.196 1036 87.1963 1503.5 169.196V0Z');
+    const bandContext = document.createElement('canvas').getContext('2d');
     function overBand(x, y) {
-      if (!bandContext) return false;
-      const style = getComputedStyle(section, '::before');
+      const style = getComputedStyle(footer, '::before');
       const width = parseFloat(style.width), height = parseFloat(style.height);
       if (!width || !height) return false;
       const left = parseFloat(style.left) || 0;
-      return bandContext.isPointInPath(band, (x - left) * 1503.5 / width, y * 169.196 / height);
+      const rootBox = section.getBoundingClientRect();
+      const footerBox = footer.getBoundingClientRect();
+      return bandContext.isPointInPath(band,
+        (x - (footerBox.left - rootBox.left) - left) * 1503.5 / width,
+        (y - (footerBox.top - rootBox.top)) * 169.196 / height);
+    }
+    function touchesBand(x, y, size) {
+      // Keep the entire rotating shape clear of the curved white strip.
+      const reach = size * .72 + 12;
+      for (const dx of [-reach, 0, reach]) {
+        for (const dy of [-reach, 0, reach]) {
+          if (overBand(x + dx, y + dy)) return true;
+        }
+      }
+      return false;
     }
 
     const slots = Array.from({ length: config.maxVisible }, () => {
@@ -60,7 +71,8 @@ function initGraphicTrail() {
   }
 
   function spawn(x, y) {
-    if (overBand(x, y)) return;
+    const size = sequence % 8 === 0 ? config.largeSize : random(...config.size);
+    if (touchesBand(x, y, size)) return;
     const text = section.querySelector('.contacts-content');
     if (text) {
       const textBox = text.getBoundingClientRect();
@@ -76,7 +88,6 @@ function initGraphicTrail() {
     slot.animation?.cancel();
     slot.started = now;
     const name = pickShape();
-    const size = sequence % 8 === 0 ? config.largeSize : random(...config.size);
     const turn = random(-config.maxTurn, config.maxTurn);
     const driftX = random(-9, 9), driftY = random(-9, 9);
     slot.element.src = sources.get(name);
@@ -133,9 +144,6 @@ function initGraphicTrail() {
   }
   section.addEventListener('pointerleave', stop);
   enabled.addEventListener('change', event => { if (!event.matches) stop(); });
-  }
-
-  sections.forEach(attach);
 }
 
 // The project cards and this section are assembled by portfolio.js.

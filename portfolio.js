@@ -289,7 +289,7 @@ for (const key of ["ui/signature", "ui/signature-end"]) {
   if (image && darkLayout) image.src = `./assets/ui/dark/${key.split("/")[1]}.svg`;
   if (image) footer.querySelector(".signature").append(image);
 }
-document.querySelector("#home-footer").append(footer);
+document.querySelector("#home-footer").prepend(footer);
 
 const wordmark = makeImage("ui/title", "Digital designer");
 if (wordmark) {
