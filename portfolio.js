@@ -55,6 +55,16 @@ const ready = new Map();
 const cardCache = new Map();
 const compactImages = window.matchMedia?.("(max-width: 1279px), (max-width: 1366px) and (pointer: coarse)").matches;
 const darkLayout = true;
+const fullCardObserver = new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const image = entry.target;
+    observer.unobserve(image);
+    fullImage(image.dataset.fullKey).then(original => {
+      if (original && image.isConnected) image.src = original.src;
+    });
+  }
+}, { rootMargin: "400px" });
 
 function makeImage(key, alt) {
   const path = assets[key];
@@ -125,14 +135,16 @@ function buildCards(name) {
       const plane = document.createElement("span");
       plane.className = "card-plane";
       art.alt = title;
-      art.loading = index < (compactImages ? 2 : 3) ? "eager" : "lazy";
+      art.loading = "lazy";
       art.decoding = "async";
-      art.fetchPriority = index < (compactImages ? 2 : 3) ? "high" : "auto";
       art.src = darkLayout && key === "home/3"
         ? "./assets/ui/dark/nura-card.png"
-        : name === "identity" && !compactImages
-          ? assets[key]
-          : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg${key === "home/6" ? "?v=6" : ""}`;
+        : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg${key === "home/6" ? "?v=6" : ""}`;
+      // Paint the small card first; fetch the original only when it approaches view.
+      if (name === "identity" && !compactImages && key !== "home/3") {
+        art.dataset.fullKey = key;
+        fullCardObserver.observe(art);
+      }
       plane.append(art);
       if (captions[name]) {
         const caption = document.createElement("span");
@@ -458,12 +470,11 @@ if (loader) {
   const heroAvatar = darkLayout ? new Image() : null;
   if (heroAvatar) heroAvatar.src = "./assets/ui/dark/hero-head-beanie.png";
   const readyToShow = Promise.all([
-    document.fonts.ready,
     ...heroImages.map(image => image.decode().catch(() => undefined)),
     ...(heroAvatar ? [heroAvatar.decode().catch(() => undefined)] : []),
-    ready.get("identity"),
+    ...(returnToProjects ? [ready.get("identity")] : []),
   ]);
-  Promise.race([readyToShow, new Promise(resolve => setTimeout(resolve, compactImages ? 8000 : 5000))]).then(() => {
+  Promise.race([readyToShow, new Promise(resolve => setTimeout(resolve, 2000))]).then(() => {
     finished = true;
     progress.textContent = "100%";
     requestAnimationFrame(() => requestAnimationFrame(() => {
