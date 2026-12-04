@@ -606,14 +606,6 @@ button.card, a.card { cursor: pointer; }
     color: #191919;
   }
   .card:nth-child(2), .card:nth-child(4) { color: #fff; }
-  .works[data-category="identity"] .card:nth-child(3) img {
-    position: absolute;
-    width: 116.76%;
-    height: 129.13%;
-    left: -8.38%;
-    top: -14.56%;
-    object-fit: fill;
-  }
   .card-caption {
     position: absolute;
     z-index: 1;
@@ -788,14 +780,6 @@ button.card, a.card { cursor: pointer; }
   .card { border-radius: 10px; color: #191919; }
   .works[data-category="identity"] .card:nth-child(2),
   .works[data-category="identity"] .card:nth-child(4) { color: #fff; }
-  .works[data-category="identity"] .card:nth-child(3) img {
-    position: absolute;
-    width: 116.76%;
-    height: 129.13%;
-    left: -8.38%;
-    top: -14.56%;
-    object-fit: fill;
-  }
   .card-caption {
     position: absolute;
     z-index: 1;
@@ -1025,14 +1009,6 @@ button.card, a.card { cursor: pointer; }
     height: 100%;
     aspect-ratio: auto;
     object-fit: cover;
-  }
-  .works[data-category="identity"] .card:nth-child(3) img {
-    position: absolute;
-    width: 116.76%;
-    height: 129.13%;
-    left: -8.38%;
-    top: -14.56%;
-    object-fit: fill;
   }
   .card-caption { bottom: 10px; font-size: 14px; }
   .contacts { min-height: 400px; padding: 0; background: #191919; }
