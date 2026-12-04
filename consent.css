@@ -46,7 +46,8 @@ html.has-custom-cursor:not(:has(.preview[open])) .avn-privacy-links * { cursor: 
 .avn-privacy-links-home {
   position: absolute;
   z-index: 4;
-  top: calc(196 * var(--u));
+  top: auto;
+  bottom: 10px;
   left: var(--gutter);
   right: var(--gutter);
   justify-content: space-between;
@@ -57,11 +58,22 @@ html.has-custom-cursor:not(:has(.preview[open])) .avn-privacy-links * { cursor: 
 }
 .avn-privacy-links-home :is(a, button) { min-height: 36px; }
 .avn-privacy-links-home :is(a, button):hover { text-decoration: none; }
+@media (min-width: 1280px) {
+  .site-footer { overflow: clip; }
+  .avn-privacy-links-home :is(a, button) { align-items: flex-end; }
+}
 .avn-consent-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes avn-consent-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 1279px) { .avn-privacy-links-home { top: auto; bottom: 150px; } }
 @media (max-width: 599px) {
-  .avn-cookie-panel { width: min(304px, calc(100vw - 20px)); }
+  .avn-cookie-panel { width: min(304px, calc(100vw - 20px)); padding: 11px 12px; font-size: 12px; line-height: 1.35; }
+  .avn-cookie-heading { position: absolute; top: 7px; right: 7px; display: block; }
+  .avn-cookie-heading h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .avn-cookie-close { margin: 0; }
+  .avn-cookie-panel p { margin: 0 0 5px; }
+  .avn-cookie-panel:has(.avn-cookie-close:not([hidden])) p { padding-right: 25px; }
+  .avn-cookie-policy { font-size: 11px; }
+  .avn-cookie-actions { margin-top: 8px; }
   .avn-cookie-actions button { min-height: 44px; }
   .avn-privacy-links-home { bottom: 130px; font-size: 11px; }
   .avn-privacy-links-home :is(a, button) { min-height: 44px; }

@@ -1,5 +1,5 @@
 const categories = {
-  identity: ["Pausa — айдентика кофейни", "Antithesis — айдентика бренда одежды", "Nura — айдентика чайного бренда", "Aeris — айдентика стоматологической клиники", "Node — айдентика фестиваля современного искусства", "NovaBank — айдентика онлайн-банка"],
+  identity: ["Pausa — айдентика кофейни", "Antithesis — айдентика бренда одежды", "Nura — айдентика чайного бренда", "Aeris — айдентика стоматологической клиники", "Node — айдентика фестиваля современного искусства", "NovaBank — айдентика онлайн-банка", "foam — айдентика и дизайн упаковки"],
   sites: ["Halten — интернет-магазин электросамокатов", "Aeris — сайт клиники", "Boundary — интернет-магазин", "WATG — сайт", "Yohji Yamamoto — интернет-магазин"],
   apps: ["NovaBank — приложение для онлайн-банка", "Smile — приложение для онлайн-кинотеатра"],
   posters: ["Node — don't blink", "Node — let art happen", "Node — festival", "Node — art happens between us", "Pausa — paws are welcome", "Pausa — life sounds better on vinyl", "Omniscient", "Типографический постер", "Baldur", "Afterlyfe", "Yeat", "Lifestyle"],
@@ -13,6 +13,7 @@ const captions = {
     "Aeris — брендинг частной стоматологии",
     "Node — айдентика фестиваля современного искусства",
     "Nova-bank — айдентика носителей онлайн-банка",
+    "foam — айдентика и дизайн упаковки",
   ],
   sites: [
     "Halten — интернет-магазин электросамокатов",
@@ -35,7 +36,7 @@ const siteLinks = {
 };
 const detailPages = {
   "home/1": "pausa", "home/2": "antithesis", "home/3": "nura",
-  "home/4": "aeris", "home/5": "node", "home/6": "novabank",
+  "home/4": "aeris", "home/5": "node", "home/6": "novabank", "home/7": "foam",
   "apps/1": "novabank_app", "apps/2": "smile_app",
   "merch/1": "unit01", "merch/2": "uds",
 };

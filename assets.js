@@ -13,6 +13,7 @@ window.portfolioAssets = {
   "home/4": "./assets/home/4.png",
   "home/5": "./assets/home/5.png",
   "home/6": "./assets/home/6-v6.png",
+  "home/7": "./assets/cases/foam/01.jpg",
   "merch/1": "./assets/merch/1.png",
   "merch/2": "./assets/merch/2.png",
   "posters/1": "./assets/posters/1.png",

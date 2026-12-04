@@ -1831,3 +1831,11 @@ button.card, a.card { cursor: pointer; }
   .hero-marquee-track span { position: relative; flex: none; width: clamp(147px, 14vw, 200px); padding-left: var(--gutter); }
   .hero-marquee-track b { position: absolute; right: 10px; font-size: .85em; font-weight: 400; }
 }
+
+/* Give the main composition its intended presence on tall portrait tablets. */
+@media (600px <= width < 1280px) and (orientation: portrait) and (min-height: 900px) {
+  .hero { --head-size: clamp(360px, 54vw, 480px); --head-top: clamp(210px, calc(50svh - 270px), 380px); }
+  .intro-stack { top: calc(var(--head-top) + var(--head-size) + 18px); width: min(480px, calc(100% - 40px)); }
+  .intro { font-size: clamp(15px, 1.9vw, 18px); line-height: 1.25; }
+  .hero-cta { margin-top: 20px; scale: 1.08; transform-origin: center top; }
+}
