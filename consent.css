@@ -1,5 +1,5 @@
 /* Local Golos, charcoal, blue and glass from the existing AVN portfolio. */
-@font-face { font-family: "AVN Consent Golos"; src: url('/assets/fonts/golos-text.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "AVN Consent Golos"; src: url('/assets/fonts/golos-text.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 .avn-cookie-panel {
   position: fixed;
   z-index: 10000;

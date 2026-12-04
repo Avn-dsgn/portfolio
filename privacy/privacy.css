@@ -1,4 +1,4 @@
-@font-face { font-family: "Golos Text"; src: url('/assets/fonts/golos-text.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Golos Text"; src: url('/assets/fonts/golos-text.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 :root { color-scheme: dark; --accent: #4577ff; --ink: #e6e6e6; background: #191919; color: var(--ink); font: 400 16px/1.6 "Golos Text", Arial, sans-serif; font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }

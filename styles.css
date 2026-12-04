@@ -1,6 +1,6 @@
 @font-face {
   font-family: JetBrains Mono;
-  src: url("./assets/fonts/jetbrains-mono.ttf") format("truetype");
+  src: url("./assets/fonts/jetbrains-mono.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
@@ -509,19 +509,19 @@ button.card, a.card { cursor: pointer; }
 
 @font-face {
   font-family: Unbounded;
-  src: url("./assets/fonts/unbounded.ttf") format("truetype");
+  src: url("./assets/fonts/unbounded.woff2") format("woff2");
   font-weight: 200 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Golos Text";
-  src: url("./assets/fonts/golos-text.ttf") format("truetype");
+  src: url("./assets/fonts/golos-text.woff2") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }
 @font-face {
   font-family: Kristi;
-  src: url("./assets/fonts/kristi.ttf") format("truetype");
+  src: url("./assets/fonts/kristi.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -1694,7 +1694,7 @@ button.card, a.card { cursor: pointer; }
   }
   .hero::after {
     width: calc(333 * var(--u));
-    background-image: url("./assets/ui/dark/hero-head-beanie.png");
+    background-image: url("./assets/optimized/hero-head-beanie.webp");
   }
 }
 
@@ -1738,7 +1738,7 @@ button.card, a.card { cursor: pointer; }
     width: var(--head-size);
     height: var(--head-size);
     aspect-ratio: auto;
-    background-image: url("./assets/ui/dark/hero-head-beanie.png");
+    background-image: url("./assets/optimized/hero-head-beanie.webp");
   }
   .intro-stack { top: calc(var(--head-top) + var(--head-size) + 13px); }
   .note-ai .hand-note { left: 12%; top: calc(var(--head-top) - 60px); }
@@ -1765,7 +1765,7 @@ button.card, a.card { cursor: pointer; }
   .hero::after {
     width: calc(var(--art-size) * .334);
     top: calc(var(--art-center-y) - var(--art-size) * .169);
-    background-image: url("./assets/ui/dark/hero-head-beanie.png");
+    background-image: url("./assets/optimized/hero-head-beanie.webp");
   }
 }
 @media (width < 390px) {

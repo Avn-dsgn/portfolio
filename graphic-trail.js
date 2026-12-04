@@ -151,7 +151,15 @@ function initGraphicTrail() {
   enabled.addEventListener('change', event => { if (!event.matches) stop(); });
 }
 
-// The project cards and this section are assembled by portfolio.js.
-// Initialise after all deferred scripts have had a chance to populate the page.
-if (document.readyState === 'complete') initGraphicTrail();
-else window.addEventListener('load', initGraphicTrail, { once: true });
+// Keep decorative requests out of the first-screen waterfall.
+if ('IntersectionObserver' in window) {
+  const section = document.querySelector('#home-footer');
+  if (section) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      initGraphicTrail();
+    }, { rootMargin: '1200px' });
+    observer.observe(section);
+  }
+} else window.addEventListener('load', initGraphicTrail, { once: true });

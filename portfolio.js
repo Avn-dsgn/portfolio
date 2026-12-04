@@ -113,7 +113,7 @@ function runPreview(name, index) {
   renderPreview();
 }
 
-function buildCards(name) {
+function buildCards(name, background = false) {
   const source = name === "identity" ? "home" : name;
   const orderedIndexes = name === "identity" ? [6, 2, 0, 3, 4, 1, 5] : categories[name].map((_, index) => index);
   return orderedIndexes.map((index, position) => {
@@ -130,7 +130,7 @@ function buildCards(name) {
       art.alt = title;
       art.loading = position < (compactImages ? 2 : 3) ? "eager" : "lazy";
       art.decoding = "async";
-      art.fetchPriority = position < (compactImages ? 2 : 3) ? "high" : "auto";
+      art.fetchPriority = background ? "low" : position < (compactImages ? 2 : 3) ? "high" : "low";
       art.src = name === "identity"
         ? assets[key]
         : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg`;
@@ -258,6 +258,7 @@ async function selectCategory(next) {
   for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.category === next));
   // Keep the previous cards until the first visible row is decoded.
   ensureCards(next);
+  cardCache.get(next).slice(0, compactImages ? 2 : 3).forEach(card => { const image = card.querySelector("img"); if (image) image.fetchPriority = "high"; });
   await ready.get(next);
   if (requestedCategory !== next) return;
   category = next;
@@ -314,7 +315,7 @@ const returnToProjects = new URLSearchParams(location.search).get("view") === "p
 // input on desktop; touch and reduced-motion visitors use their native scroll.
 if (window.matchMedia("(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
   const scrollScript = document.createElement("script");
-  scrollScript.src = "https://unpkg.com/lenis@1.3.29/dist/lenis.min.js";
+  scrollScript.src = "./vendor/lenis-1.3.29.min.js";
   scrollScript.onload = () => {
     if (!window.Lenis) return;
     smoothScroller = new window.Lenis({
@@ -418,9 +419,9 @@ const cursorMedia = window.matchMedia("(min-width: 1280px) and (hover: hover) an
 }
 
 // Build a category on its first visit. Reuse its decoded cards on later visits.
-function ensureCards(name) {
+function ensureCards(name, background = false) {
   if (cardCache.has(name)) return;
-  const cards = buildCards(name);
+  const cards = buildCards(name, background);
   cardCache.set(name, cards);
   const images = cards.map(card => card.querySelector(".card-plane > img")).filter(image => image instanceof Image);
   ready.set(name, Promise.all(images.slice(0, compactImages ? 2 : 3).map(image => image.decode().catch(() => undefined))));
@@ -457,18 +458,18 @@ if (loader) {
   requestAnimationFrame(countUp);
   const heroImages = Array.from(document.querySelectorAll(".hero img"));
   const heroAvatar = darkLayout ? new Image() : null;
-  if (heroAvatar) heroAvatar.src = "./assets/ui/dark/hero-head-beanie.png";
+  if (heroAvatar) heroAvatar.src = "./assets/optimized/hero-head-beanie.webp";
   const readyToShow = Promise.all([
-    document.fonts.ready,
+    document.fonts.load('500 16px "Golos Text"').catch(() => undefined),
     ...heroImages.map(image => image.decode().catch(() => undefined)),
     ...(heroAvatar ? [heroAvatar.decode().catch(() => undefined)] : []),
-    ready.get("identity"),
   ]);
-  Promise.race([readyToShow, new Promise(resolve => setTimeout(resolve, compactImages ? 8000 : 5000))]).then(() => {
+  Promise.race([readyToShow, new Promise(resolve => setTimeout(resolve, 2500))]).then(() => {
     finished = true;
     progress.textContent = "100%";
     requestAnimationFrame(() => requestAnimationFrame(() => {
       document.documentElement.classList.add("is-ready");
+      document.dispatchEvent(new Event("avn:hero-ready"));
       setTimeout(() => {
         document.documentElement.classList.remove("is-loading", "is-ready");
         loader.remove();
@@ -483,7 +484,31 @@ if (loader) {
             else target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           });
         }
-      }, 460);
+      }, 190);
     }));
   });
+}
+
+// Prime category first rows on intent, then one at a time near the project grid.
+const saveData = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "");
+for (const tab of tabs) {
+  const warm = () => { if (!saveData) ensureCards(tab.dataset.category, true); };
+  tab.addEventListener("pointerenter", warm, { passive: true });
+  tab.addEventListener("focus", warm);
+  tab.addEventListener("touchstart", warm, { passive: true });
+}
+if (!saveData && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    const queue = tabs.map(tab => tab.dataset.category).filter(name => name !== "identity");
+    const warmNext = () => {
+      if (!queue.length || document.hidden) return;
+      const name = queue.shift();
+      ensureCards(name, true);
+      ready.get(name).finally(() => setTimeout(warmNext, 150));
+    };
+    document.fonts.ready.then(() => setTimeout(warmNext, 250));
+  }, { rootMargin: "500px" });
+  document.addEventListener("avn:hero-ready", () => observer.observe(document.querySelector("#projects")), { once: true });
 }
