@@ -115,7 +115,9 @@ function runPreview(name, index) {
 
 function buildCards(name) {
   const source = name === "identity" ? "home" : name;
-  return categories[name].map((title, index) => {
+  const orderedIndexes = name === "identity" ? [6, 2, 0, 3, 4, 1, 5] : categories[name].map((_, index) => index);
+  return orderedIndexes.map((index, position) => {
+    const title = categories[name][index];
     const key = source + "/" + (index + 1);
     const art = assets[key] ? new Image() : null;
     const detailUrl = detailPages[key] ? `./cases/${detailPages[key]}` : null;
@@ -126,14 +128,12 @@ function buildCards(name) {
       const plane = document.createElement("span");
       plane.className = "card-plane";
       art.alt = title;
-      art.loading = index < (compactImages ? 2 : 3) ? "eager" : "lazy";
+      art.loading = position < (compactImages ? 2 : 3) ? "eager" : "lazy";
       art.decoding = "async";
-      art.fetchPriority = index < (compactImages ? 2 : 3) ? "high" : "auto";
-      art.src = darkLayout && key === "home/3"
-        ? "./assets/ui/dark/nura-card.png"
-        : name === "identity" && !compactImages
-          ? assets[key]
-          : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg${key === "home/6" ? "?v=6" : ""}`;
+      art.fetchPriority = position < (compactImages ? 2 : 3) ? "high" : "auto";
+      art.src = name === "identity"
+        ? assets[key]
+        : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg`;
       plane.append(art);
       if (captions[name]) {
         const caption = document.createElement("span");

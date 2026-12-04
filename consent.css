@@ -60,6 +60,7 @@ html.has-custom-cursor:not(:has(.preview[open])) .avn-privacy-links * { cursor: 
 .avn-privacy-links-home :is(a, button):hover { text-decoration: none; }
 @media (min-width: 1280px) {
   .site-footer { overflow: clip; }
+  .avn-privacy-links-home { justify-content: flex-end; gap: 24px; }
   .avn-privacy-links-home :is(a, button) { align-items: flex-end; }
 }
 .avn-consent-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
