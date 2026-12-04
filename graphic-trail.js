@@ -20,6 +20,11 @@ function initGraphicTrail() {
     layer.className = 'graphic-trail home-trail';
     layer.setAttribute('aria-hidden', 'true');
     section.append(layer);
+    // Keep the entire contact-links / privacy-links / keycaps footer quiet.
+    // Clip existing shapes too, so no trail can drift into the links row.
+    const limitToIntro = () => { layer.style.bottom = `${footer.offsetHeight}px`; };
+    limitToIntro();
+    new ResizeObserver(limitToIntro).observe(footer);
 
     // The SVG band is opaque. Keep the trail behind it, and skip spawning
     // while the pointer crosses its white shape (including the curved edges).
