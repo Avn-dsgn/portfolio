@@ -1,18 +1,15 @@
-// Shared Google Tag Manager loader. Container tags are managed in GTM.
+// Preserve the previously installed GTM container; no Google request without consent.
 (function (w, d) {
-  if (w.__avnGtmMQHQG6BZInitialized) return;
+  if (!w.AvnConsent || !w.AvnConsent.allowed() || w.__avnGtmMQHQG6BZInitialized) return;
   w.__avnGtmMQHQG6BZInitialized = true;
   w.dataLayer = w.dataLayer || [];
   w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+  w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   w.gtag('js', new Date());
-
   var src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MQHQG6BZ';
-  for (var i = 0; i < d.scripts.length; i++) {
-    if (d.scripts[i].src === src) return;
-  }
+  if (Array.from(d.scripts).some(function (script) { return script.src === src; })) return;
   var script = d.createElement('script');
   script.async = true;
   script.src = src;
-  var first = d.getElementsByTagName('script')[0];
-  first.parentNode.insertBefore(script, first);
+  d.head.appendChild(script);
 })(window, document);

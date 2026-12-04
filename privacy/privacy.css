@@ -1,0 +1,22 @@
+@font-face { font-family: "Golos Text"; src: url('/assets/fonts/golos-text.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+:root { color-scheme: dark; --accent: #4577ff; --ink: #e6e6e6; background: #191919; color: var(--ink); font: 400 16px/1.6 "Golos Text", Arial, sans-serif; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #b7caff; text-underline-offset: 4px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 2px solid #9eb9ff; outline-offset: 4px; }
+.privacy-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px max(20px, 3vw); }
+.privacy-header a { color: #fff; font-size: 14px; text-decoration: none; }
+.privacy-header a:first-child { font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+.privacy-content { max-width: 760px; margin: 64px auto 80px; padding: 0 24px; }
+h1 { margin: 0 0 24px; color: #fff; font-size: clamp(30px, 4vw, 52px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.privacy-intro { max-width: 54ch; color: #e6e6e6; font-size: 19px; line-height: 1.45; }
+.privacy-date { margin-top: 20px; color: #b5b5b5; font-size: 13px; }
+h2 { margin: 0 0 16px; color: #fff; font-size: 23px; font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
+section { margin-top: 48px; }
+p { margin: 0 0 16px; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.privacy-settings { padding: 0; border: 0; background: transparent; color: #b7caff; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.privacy-settings:hover { color: #fff; }
+.privacy-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 32px; }
+@media (max-width: 599px) { .privacy-content { margin: 40px auto 48px; padding: 0 20px; } .privacy-intro { font-size: 17px; } section { margin-top: 36px; } }
