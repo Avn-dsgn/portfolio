@@ -3,9 +3,13 @@ function initGraphicTrail() {
   const section = document.querySelector('#home-footer');
   const footer = section?.querySelector('.site-footer');
   if (!config || !section || !footer) return;
+  if (section.querySelector('.graphic-trail')) return;
 
   const enabled = matchMedia(`(min-width: ${config.minWidth}px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`);
-  if (!enabled.matches) return;
+  if (!enabled.matches) {
+    enabled.addEventListener('change', event => { if (event.matches) initGraphicTrail(); }, { once: true });
+    return;
+  }
 
   const names = config.groups.flat();
   const sources = new Map(names.map(name => [name, `./assets/trail/${name}.svg`]));
@@ -20,37 +24,28 @@ function initGraphicTrail() {
     layer.className = 'graphic-trail home-trail';
     layer.setAttribute('aria-hidden', 'true');
     section.append(layer);
-    // Keep the entire contact-links / privacy-links / keycaps footer quiet.
-    // Clip existing shapes too, so no trail can drift into the links row.
-    const limitToIntro = () => { layer.style.bottom = `${footer.offsetHeight}px`; };
-    limitToIntro();
-    new ResizeObserver(limitToIntro).observe(footer);
-
-    // The SVG band is opaque. Keep the trail behind it, and skip spawning
-    // while the pointer crosses its white shape (including the curved edges).
-    const band = new Path2D('M1503.5 0C1036 82 310.5 53 0 0V169.196C310.5 116.196 1036 87.1963 1503.5 169.196V0Z');
-    const bandContext = document.createElement('canvas').getContext('2d');
-    function overBand(x, y) {
+    // Follow the actual curved top of the contact band, rather than its
+    // rectangular bounding box. Shapes may reach the edge and are clipped there.
+    const regionContext = document.createElement('canvas').getContext('2d');
+    let activeRegion;
+    function measureRegion() {
       const style = getComputedStyle(footer, '::before');
       const width = parseFloat(style.width), height = parseFloat(style.height);
-      if (!width || !height) return false;
-      const left = parseFloat(style.left) || 0;
+      if (!width || !height) return;
       const rootBox = section.getBoundingClientRect();
       const footerBox = footer.getBoundingClientRect();
-      return bandContext.isPointInPath(band,
-        (x - (footerBox.left - rootBox.left) - left) * 1503.5 / width,
-        (y - (footerBox.top - rootBox.top)) * 169.196 / height);
+      const left = footerBox.left - rootBox.left + (parseFloat(style.left) || 0);
+      const top = footerBox.top - rootBox.top + (parseFloat(style.top) || 0);
+      const sx = width / 1503.5, sy = height / 169.196;
+      const path = `M${left} 0H${left + width}V${top}C${left + 1036 * sx} ${top + 82 * sy} ${left + 310.5 * sx} ${top + 53 * sy} ${left} ${top}Z`;
+      activeRegion = new Path2D(path);
+      layer.style.clipPath = `path('${path}')`;
     }
-    function touchesBand(x, y, size) {
-      // Keep the entire rotating shape clear of the curved white strip.
-      const reach = size * .72 + 12;
-      for (const dx of [-reach, 0, reach]) {
-        for (const dy of [-reach, 0, reach]) {
-          if (overBand(x + dx, y + dy)) return true;
-        }
-      }
-      return false;
-    }
+    measureRegion();
+    const regionResize = new ResizeObserver(measureRegion);
+    regionResize.observe(section);
+    regionResize.observe(footer);
+    const inIntro = (x, y) => activeRegion && regionContext.isPointInPath(activeRegion, x, y);
 
     const slots = Array.from({ length: config.maxVisible }, () => {
       const element = document.createElement('img');
@@ -77,7 +72,7 @@ function initGraphicTrail() {
 
   function spawn(x, y) {
     const size = sequence % 8 === 0 ? config.largeSize : random(...config.size);
-    if (touchesBand(x, y, size)) return;
+    if (!inIntro(x, y)) return;
     const text = section.querySelector('.contacts-content');
     if (text) {
       const textBox = text.getBoundingClientRect();
@@ -111,7 +106,7 @@ function initGraphicTrail() {
   section.addEventListener('pointerenter', event => {
     if (!enabled.matches || event.pointerType !== 'mouse') return;
     const box = layer.getBoundingClientRect();
-    if (event.clientY < box.top || event.clientY > box.bottom) return;
+    if (!inIntro(event.clientX - box.left, event.clientY - box.top)) return;
     inside = true;
     previous = { x: event.clientX, y: event.clientY };
     distance = 0;
@@ -120,7 +115,7 @@ function initGraphicTrail() {
     if (!enabled.matches || event.pointerType !== 'mouse') return;
     const x = event.clientX, y = event.clientY;
     const box = layer.getBoundingClientRect();
-    if (x < box.left || x > box.right || y < box.top || y > box.bottom) {
+    if (x < box.left || x > box.right || !inIntro(x - box.left, y - box.top)) {
       if (inside) stop();
       return;
     }
