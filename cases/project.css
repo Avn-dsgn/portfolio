@@ -138,29 +138,6 @@ a:hover { color: #fff; }
   .case-gallery { width: 100%; margin-top: 36px; gap: 12px; }
   .case-gallery .case-image { border-radius: 10px; }
 }
-@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
-  .custom-cursor {
-    position: fixed;
-    z-index: 2147483646;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    opacity: 0;
-    pointer-events: none;
-    will-change: transform;
-    transition: opacity .12s ease;
-  }
-  .custom-cursor.is-visible { opacity: 1; }
-  .cursor-arrow {
-    display: block;
-    width: calc(16.2 * var(--case-u));
-    height: calc(17.9 * var(--case-u));
-    transform: translate(calc(-3 * var(--case-u)), calc(-3 * var(--case-u))) rotate(-47.5deg);
-    filter: drop-shadow(0 1px 1px rgba(0,0,0,.3));
-  }
-}
 @media (max-width: 599px) {
   .case-gallery { grid-template-columns: minmax(0, 1fr); }
   .case-gallery .case-image.wide { aspect-ratio: 914 / 563; }

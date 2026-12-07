@@ -56,6 +56,11 @@
       await Promise.all(images.map(async source => {
         const image = new Image();
         image.fetchPriority = 'low';
+        const srcset = source.getAttribute('imagesrcset');
+        if (srcset) {
+          image.sizes = source.getAttribute('imagesizes') || '100vw';
+          image.srcset = srcset;
+        }
         image.src = new URL(source.getAttribute('href'), response.url).href;
         await image.decode().catch(() => {});
       }));

@@ -39,10 +39,7 @@
 .avn-legacy .avn-privacy-links { background: #fff; color: #505050; }
 .avn-legacy .avn-privacy-links :is(a, button):hover { color: #191919; }
 /* Inherit the site's blue pointer without adding a second system cursor. */
-html.has-custom-cursor:not(:has(.preview[open])) .avn-cookie-panel,
-html.has-custom-cursor:not(:has(.preview[open])) .avn-cookie-panel *,
-html.has-custom-cursor:not(:has(.preview[open])) .avn-privacy-links,
-html.has-custom-cursor:not(:has(.preview[open])) .avn-privacy-links * { cursor: none !important; }
+
 .avn-privacy-links-home {
   position: absolute;
   z-index: 4;

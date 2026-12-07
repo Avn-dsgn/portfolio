@@ -129,9 +129,14 @@ function buildCards(name, background = false) {
       const plane = document.createElement("span");
       plane.className = "card-plane";
       art.alt = title;
-      art.loading = position < (compactImages ? 2 : 3) ? "eager" : "lazy";
+      art.loading = name === "identity" || position < (compactImages ? 2 : 3) ? "eager" : "lazy";
       art.decoding = "async";
       art.fetchPriority = background ? "low" : position < (compactImages ? 2 : 3) ? "high" : "low";
+      const responsive = name === "identity" && window.portfolioResponsiveAssets?.[key];
+      if (responsive) {
+        art.sizes = "(max-width: 599px) calc(100vw - 20px), (max-width: 1279px) calc((100vw - 30px) / 2), calc((100vw - 40px) / 3)";
+        art.srcset = responsive;
+      }
       art.src = name === "identity"
         ? assets[key]
         : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg`;
@@ -394,30 +399,6 @@ hero.addEventListener("pointermove", (event) => {
 }, { passive: true });
 hero.addEventListener("pointerleave", () => { goalX = goalY = 0; startHeroMotion(); });
 parallaxMedia.addEventListener("change", () => { goalX = goalY = 0; startHeroMotion(); });
-
-// Keep the exported triangular pointer over every card.
-const cursorMedia = window.matchMedia("(min-width: 1280px) and (hover: hover) and (pointer: fine)");
-{
-  const cursor = document.createElement("div");
-  cursor.className = "custom-cursor";
-  cursor.setAttribute("aria-hidden", "true");
-  cursor.innerHTML = '<img class="cursor-arrow" src="./assets/ui/dark/cursor.svg" width="16.2" height="17.9" alt="">';
-  document.body.append(cursor);
-  document.documentElement.classList.toggle("has-custom-cursor", cursorMedia.matches);
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || !cursorMedia.matches) return;
-    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-    cursor.classList.add("is-visible");
-  }, { passive: true });
-  document.addEventListener("pointerout", (event) => {
-    if (!event.relatedTarget) cursor.classList.remove("is-visible");
-  });
-  window.addEventListener("blur", () => cursor.classList.remove("is-visible"));
-  cursorMedia.addEventListener("change", () => {
-    document.documentElement.classList.toggle("has-custom-cursor", cursorMedia.matches);
-    cursor.classList.toggle("is-visible", false);
-  });
-}
 
 // Build a category on its first visit. Reuse its decoded cards on later visits.
 function ensureCards(name, background = false) {

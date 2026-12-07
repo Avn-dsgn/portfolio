@@ -39,3 +39,14 @@ window.portfolioAssets = {
   "ui/tabs": "./assets/ui/blue/tabs.svg",
   "ui/title": "./assets/ui/blue/title.svg"
 };
+
+window.portfolioResponsiveAssets = {
+  "home/1": "/assets/responsive/identity-1-480.webp 480w, /assets/responsive/identity-1-800.webp 800w, /assets/optimized/pausa-2x.webp 934w",
+  "home/2": "/assets/responsive/identity-2-480.webp 480w, /assets/optimized/antithesis-2x.jpg 934w",
+  "home/3": "/assets/responsive/identity-3-480.webp 480w, /assets/responsive/identity-3-800.webp 800w, /assets/optimized/nura-2x.jpg 934w",
+  "home/4": "/assets/responsive/identity-4-480.webp 480w, /assets/optimized/aeris-2x.jpg 934w",
+  "home/5": "/assets/responsive/identity-5-480.webp 480w, /assets/responsive/identity-5-800.webp 800w, /assets/optimized/node-2x.jpg 932w",
+  "home/6": "/assets/responsive/identity-6-480.webp 480w, /assets/responsive/identity-6-800.webp 800w, /assets/optimized/novabank-2x.webp 934w",
+  "home/7": "/assets/responsive/identity-7-480.webp 480w, /assets/responsive/identity-7-800.webp 800w, /assets/optimized/foam-2x.jpg 934w",
+  "home/8": "/assets/responsive/identity-8-480.webp 480w, /assets/responsive/identity-8-800.webp 800w, /assets/cases/oxra/03.webp 1080w"
+};
