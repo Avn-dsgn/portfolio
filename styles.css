@@ -1232,7 +1232,7 @@ button.card, a.card { cursor: pointer; }
     white-space: nowrap;
   }
   .hero-marquee-track { display: flex; width: max-content; }
-  .hero-marquee-track span { position: relative; flex: none; width: calc(147 * var(--u)); padding-left: calc(10 * var(--u)); }
+  .hero-marquee-track > span { position: relative; flex: none; width: calc(147 * var(--u)); padding-left: calc(10 * var(--u)); }
   .hero-marquee-track b { position: absolute; left: calc(126.5 * var(--u)); font-size: calc(11 * var(--u)); font-weight: 400; }
   .projects { padding-top: calc(108 * var(--u)); }
   .tabs { font-family: "Golos Text", Arial, sans-serif; font-weight: 500; font-size: calc(13 * var(--u)); }
@@ -1463,7 +1463,7 @@ button.card, a.card { cursor: pointer; }
     white-space: nowrap;
   }
   .hero-marquee-track { display: flex; width: max-content; }
-  .hero-marquee-track span { position: relative; flex: none; width: 147px; padding-left: 10px; }
+  .hero-marquee-track > span { position: relative; flex: none; width: 147px; padding-left: 10px; }
   .hero-marquee-track b { position: absolute; left: 126.5px; font-size: 11px; font-weight: 400; }
   .projects { padding-top: clamp(60px, 7vw, 100px); }
   .tabs { font: 500 clamp(13px, 1.5vw, 16px)/1 "Golos Text", Arial, sans-serif; }
@@ -1804,7 +1804,7 @@ button.card, a.card { cursor: pointer; }
     white-space: nowrap;
   }
   .hero-marquee-track { display: flex; width: max-content; }
-  .hero-marquee-track span { position: relative; flex: none; width: clamp(147px, 14vw, 200px); padding-left: var(--gutter); }
+  .hero-marquee-track > span { position: relative; flex: none; width: clamp(147px, 14vw, 200px); padding-left: var(--gutter); }
   .hero-marquee-track b { position: absolute; right: 10px; font-size: .85em; font-weight: 400; }
 }
 
@@ -1819,4 +1819,9 @@ button.card, a.card { cursor: pointer; }
 @media (width < 600px) {
   .tabs button { display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
   .tabs .tab-label { display: block; line-height: 1; }
+}
+
+/* Center the visible Cyrillic letterforms within the mobile name strip. */
+@media (width < 600px) {
+  .hero-marquee-name { display: inline-block; transform: translateY(-1.5px); }
 }
