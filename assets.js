@@ -14,6 +14,7 @@ window.portfolioAssets = {
   "home/5": "./assets/optimized/node-2x.jpg",
   "home/6": "./assets/optimized/novabank-2x.webp",
   "home/7": "./assets/optimized/foam-2x.jpg",
+  "home/8": "./assets/cases/oxra/03.webp",
   "merch/1": "./assets/merch/1.png",
   "merch/2": "./assets/merch/2.png",
   "posters/1": "./assets/optimized/previews/posters-1.webp",

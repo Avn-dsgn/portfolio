@@ -1,5 +1,5 @@
 const categories = {
-  identity: ["Pausa — айдентика кофейни", "Antithesis — айдентика бренда одежды", "Nura — айдентика чайного бренда", "Aeris — айдентика стоматологической клиники", "Node — айдентика фестиваля современного искусства", "NovaBank — айдентика онлайн-банка", "foam — айдентика и дизайн упаковки"],
+  identity: ["Pausa — айдентика кофейни", "Antithesis — айдентика бренда одежды", "Nura — айдентика чайного бренда", "Aeris — айдентика стоматологической клиники", "Node — айдентика фестиваля современного искусства", "NovaBank — айдентика онлайн-банка", "foam — айдентика и дизайн упаковки", "OXRA — разработка логотипа"],
   sites: ["Halten — интернет-магазин электросамокатов", "Aeris — сайт клиники", "Boundary — интернет-магазин", "WATG — сайт", "Yohji Yamamoto — интернет-магазин"],
   apps: ["NovaBank — приложение для онлайн-банка", "Smile — приложение для онлайн-кинотеатра"],
   posters: ["Node — don't blink", "Node — let art happen", "Node — festival", "Node — art happens between us", "Pausa — paws are welcome", "Pausa — life sounds better on vinyl", "Omniscient", "Типографический постер", "Baldur", "Afterlyfe", "Yeat", "Lifestyle"],
@@ -14,6 +14,7 @@ const captions = {
     "Node — айдентика фестиваля современного искусства",
     "Nova-bank — айдентика носителей онлайн-банка",
     "foam — айдентика и дизайн упаковки",
+    "OXRA — разработка логотипа",
   ],
   sites: [
     "Halten — интернет-магазин электросамокатов",
@@ -36,7 +37,7 @@ const siteLinks = {
 };
 const detailPages = {
   "home/1": "pausa", "home/2": "antithesis", "home/3": "nura",
-  "home/4": "aeris", "home/5": "node", "home/6": "novabank", "home/7": "foam",
+  "home/4": "aeris", "home/5": "node", "home/6": "novabank", "home/7": "foam", "home/8": "oxra",
   "apps/1": "novabank_app", "apps/2": "smile_app",
   "merch/1": "unit01", "merch/2": "uds",
 };
@@ -115,7 +116,7 @@ function runPreview(name, index) {
 
 function buildCards(name, background = false) {
   const source = name === "identity" ? "home" : name;
-  const orderedIndexes = name === "identity" ? [6, 2, 0, 3, 4, 1, 5] : categories[name].map((_, index) => index);
+  const orderedIndexes = name === "identity" ? [6, 2, 7, 0, 3, 4, 1, 5] : categories[name].map((_, index) => index);
   return orderedIndexes.map((index, position) => {
     const title = categories[name][index];
     const key = source + "/" + (index + 1);
