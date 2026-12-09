@@ -1597,7 +1597,7 @@ button.card, a.card { cursor: pointer; }
   .note-open .hero-chip { left: 6%; top: calc(var(--art-center-y) + 78px); transform: rotate(-12deg); }
   .chip-icon, .ai-icon, .figma-icon { width: 18px; height: 18px; object-fit: contain; flex: none; }
   .status-icon { width: 8px; height: 8px; border-radius: 50%; background: #00f516; }
-  .projects { padding-top: 56px; }
+  .projects { padding-top: 80px; }
   .tabs { font: 500 clamp(11px, 3.2vw, 14px)/1 "Golos Text", Arial, sans-serif; }
   .works .card .card-caption { max-width: min(72%, 180px); font-size: 11px; }
   .contacts-content, .contact-links { font-family: "Golos Text", Arial, sans-serif; font-weight: 500; }
