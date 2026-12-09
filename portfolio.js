@@ -129,17 +129,28 @@ function buildCards(name, background = false) {
       const plane = document.createElement("span");
       plane.className = "card-plane";
       art.alt = title;
-      art.loading = name === "identity" || position < (compactImages ? 2 : 3) ? "eager" : "lazy";
+      const firstRowSize = innerWidth < 600 ? 1 : compactImages ? 2 : 3;
+      art.loading = position < firstRowSize ? "eager" : "lazy";
       art.decoding = "async";
-      art.fetchPriority = background ? "low" : position < (compactImages ? 2 : 3) ? "high" : "low";
+      art.fetchPriority = background || name === "identity" ? "low" : position < firstRowSize ? "high" : "low";
       const responsive = name === "identity" && window.portfolioResponsiveAssets?.[key];
       if (responsive) {
         art.sizes = "(max-width: 599px) calc(100vw - 20px), (max-width: 1279px) calc((100vw - 30px) / 2), calc((100vw - 40px) / 3)";
-        art.srcset = responsive;
       }
-      art.src = name === "identity"
+      const sourceUrl = name === "identity"
         ? assets[key]
         : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg`;
+      // Build the gallery's geometry now, but reserve the initial connection
+      // for the hero. The nearby-media observer activates these after it opens.
+      if (name === "identity" && document.querySelector("#site-loader") && !document.documentElement.classList.contains("is-ready")) {
+        art.loading = "lazy";
+        art.dataset.src = sourceUrl;
+        if (responsive) art.dataset.srcset = responsive;
+        art.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="934" height="1127"/%3E';
+      } else {
+        if (responsive) art.srcset = responsive;
+        art.src = sourceUrl;
+      }
       plane.append(art);
       if (captions[name]) {
         const caption = document.createElement("span");
@@ -264,7 +275,7 @@ async function selectCategory(next) {
   for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.category === next));
   // Keep the previous cards until the first visible row is decoded.
   ensureCards(next);
-  cardCache.get(next).slice(0, compactImages ? 2 : 3).forEach(card => { const image = card.querySelector("img"); if (image) image.fetchPriority = "high"; });
+  cardCache.get(next).slice(0, innerWidth < 600 ? 1 : compactImages ? 2 : 3).forEach(card => { const image = card.querySelector("img"); if (image) image.fetchPriority = "high"; });
   await ready.get(next);
   if (requestedCategory !== next) return;
   category = next;
@@ -394,7 +405,7 @@ function ensureCards(name, background = false) {
   const cards = buildCards(name, background);
   cardCache.set(name, cards);
   const images = cards.map(card => card.querySelector(".card-plane > img")).filter(image => image instanceof Image);
-  ready.set(name, Promise.all(images.slice(0, compactImages ? 2 : 3).map(image => image.decode().catch(() => undefined))));
+  ready.set(name, Promise.all(images.slice(0, innerWidth < 600 ? 1 : compactImages ? 2 : 3).map(image => image.decode().catch(() => undefined))));
 }
 ensureCards("identity");
 
@@ -428,7 +439,7 @@ if (loader) {
   requestAnimationFrame(countUp);
   const heroImages = Array.from(document.querySelectorAll(".hero img"));
   const heroAvatar = darkLayout ? new Image() : null;
-  if (heroAvatar) heroAvatar.src = "./assets/optimized/hero-head-beanie.webp";
+  if (heroAvatar) heroAvatar.src = "./assets/perf/optimized-hero-head-beanie.webp";
   const readyToShow = Promise.all([
     document.fonts.load('500 16px "Golos Text"').catch(() => undefined),
     document.fonts.load('400 16px "Bebas Neue"').catch(() => undefined),
@@ -460,26 +471,11 @@ if (loader) {
   });
 }
 
-// Prime category first rows on intent, then one at a time near the project grid.
+// Warm only the category the visitor is about to open.
 const saveData = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "");
 for (const tab of tabs) {
   const warm = () => { if (!saveData) ensureCards(tab.dataset.category, true); };
   tab.addEventListener("pointerenter", warm, { passive: true });
   tab.addEventListener("focus", warm);
   tab.addEventListener("touchstart", warm, { passive: true });
-}
-if (!saveData && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    const queue = tabs.map(tab => tab.dataset.category).filter(name => name !== "identity");
-    const warmNext = () => {
-      if (!queue.length || document.hidden) return;
-      const name = queue.shift();
-      ensureCards(name, true);
-      ready.get(name).finally(() => setTimeout(warmNext, 150));
-    };
-    document.fonts.ready.then(() => setTimeout(warmNext, 250));
-  }, { rootMargin: "500px" });
-  document.addEventListener("avn:hero-ready", () => observer.observe(document.querySelector("#projects")), { once: true });
 }

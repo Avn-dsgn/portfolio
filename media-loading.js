@@ -4,34 +4,26 @@
   const idle = fn => 'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 180);
   let observer;
   function prepareImages() {
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('img[data-src]').forEach(image => {
+        if (image.dataset.srcset) { image.srcset = image.dataset.srcset; delete image.dataset.srcset; }
+        image.src = image.dataset.src; delete image.dataset.src;
+      });
+      return;
+    }
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const image = entry.target;
+        if (image.dataset.srcset) { image.srcset = image.dataset.srcset; delete image.dataset.srcset; }
+        if (image.dataset.src) { image.src = image.dataset.src; delete image.dataset.src; }
         image.fetchPriority = 'low';
         image.loading = 'eager';
         image.decode?.().catch(() => {});
         observer.unobserve(image);
       }
-    }, { rootMargin: constrained ? '500px' : '2400px' });
+    }, { rootMargin: constrained ? '300px' : innerWidth < 600 ? '800px' : '1200px' });
     observe();
-    // Finish the current gallery in small low-priority batches while its text is read.
-    // This also prepares the last identity cards before a fast scroll reaches them.
-    if (!constrained) {
-      const collection = document.querySelector('.case-gallery') || document.querySelector('#works');
-      const images = Array.from(collection?.querySelectorAll('img') || []);
-      Promise.all(images.slice(0, 2).map(image => image.decode().catch(() => {}))).then(() => idle(async () => {
-        const remaining = images.filter(image => image.loading === 'lazy');
-        for (let i = 0; i < remaining.length; i += 2) {
-          await Promise.all(remaining.slice(i, i + 2).map(image => {
-            image.fetchPriority = 'low';
-            image.loading = 'eager';
-            return image.decode().catch(() => {});
-          }));
-        }
-      }));
-    }
     const works = document.querySelector('#works');
     if (works) new MutationObserver(observe).observe(works, { childList: true, subtree: true });
   }

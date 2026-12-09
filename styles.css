@@ -1161,7 +1161,7 @@ button.card, a.card { cursor: pointer; }
     left: calc(-13 * var(--u));
     width: calc(174 * var(--u));
     height: calc(73 * var(--u));
-    background: url("./assets/ui/dark/cta-export.png") center / 100% 100% no-repeat;
+    background: url("./assets/perf/ui-dark-cta-export.webp") center / 100% 100% no-repeat;
     pointer-events: none;
     transition: opacity .25s ease-in-out;
   }
@@ -1356,7 +1356,7 @@ button.card, a.card { cursor: pointer; }
     position: absolute;
     z-index: -1;
     inset: -13px;
-    background: url("./assets/ui/dark/cta-export.png") center / 100% 100% no-repeat;
+    background: url("./assets/perf/ui-dark-cta-export.webp") center / 100% 100% no-repeat;
   }
   .hero-cta span {
     position: absolute;
@@ -1567,7 +1567,7 @@ button.card, a.card { cursor: pointer; }
     font: 500 13px/1 "Golos Text", Arial, sans-serif;
     white-space: nowrap;
   }
-  .hero-cta::before { content: ""; position: absolute; z-index: -1; inset: -13px; background: url("./assets/ui/dark/cta-export.png") center / 100% 100% no-repeat; }
+  .hero-cta::before { content: ""; position: absolute; z-index: -1; inset: -13px; background: url("./assets/perf/ui-dark-cta-export.webp") center / 100% 100% no-repeat; }
   .hero-cta span { position: absolute; top: 21px; left: 118.5px; width: 7px; height: 7px; overflow: hidden; color: transparent; font-size: 0; background: url("./assets/ui/dark/cta-arrow.svg") center / contain no-repeat; }
   .hero-decor { display: block; position: absolute; z-index: 2; inset: 0; pointer-events: none; }
   .hero-note { position: absolute; inset: 0; color: #fff; pointer-events: none; }
@@ -1641,7 +1641,7 @@ button.card, a.card { cursor: pointer; }
   }
   .hero::after {
     width: calc(333 * var(--u));
-    background-image: url("./assets/optimized/hero-head-beanie.webp");
+    background-image: url("./assets/perf/optimized-hero-head-beanie.webp");
   }
 }
 
@@ -1685,7 +1685,7 @@ button.card, a.card { cursor: pointer; }
     width: var(--head-size);
     height: var(--head-size);
     aspect-ratio: auto;
-    background-image: url("./assets/optimized/hero-head-beanie.webp");
+    background-image: url("./assets/perf/optimized-hero-head-beanie.webp");
   }
   .intro-stack { top: calc(var(--head-top) + var(--head-size) + 13px); }
   .note-ai .hand-note { left: 12%; top: calc(var(--head-top) - 60px); }
@@ -1712,7 +1712,7 @@ button.card, a.card { cursor: pointer; }
   .hero::after {
     width: calc(var(--art-size) * .334);
     top: calc(var(--art-center-y) - var(--art-size) * .169);
-    background-image: url("./assets/optimized/hero-head-beanie.webp");
+    background-image: url("./assets/perf/optimized-hero-head-beanie.webp");
   }
 }
 @media (width < 390px) {
@@ -1774,7 +1774,7 @@ button.card, a.card { cursor: pointer; }
 }
 
 /* Authored one-line / two-line SVGs share an exact 10px hero bottom gap. */
-.hero .wordmark { bottom: 10px; height: auto; }
+.hero .wordmark { bottom: 10px; height: auto; font-family: "Golos Text", Arial, sans-serif; }
 @media (min-width: 1280px) {
   /* Grow around the head's bottom center, preserving its gap above the copy. */
   .hero::after { transform: scale(1.125); transform-origin: center bottom; }
