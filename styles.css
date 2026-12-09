@@ -1526,7 +1526,7 @@ button.card, a.card { cursor: pointer; }
   :root { font-family: "Golos Text", Arial, sans-serif; }
   .hero {
     --art-size: clamp(752px, 198vw, 898px);
-    --art-center-y: clamp(200px, calc(var(--mobile-hero-height, 760px) * .6 - 180px), 355px);
+    --art-center-y: calc(clamp(200px, calc(var(--mobile-hero-height, 760px) * .6 - 180px), 355px) + 25px);
     height: max(590px, var(--mobile-hero-height, 760px));
   }
   .hero-nav {
