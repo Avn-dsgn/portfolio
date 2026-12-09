@@ -1217,7 +1217,7 @@ button.card, a.card { cursor: pointer; }
   .ai-icon { width: calc(24 * var(--u)); height: calc(24 * var(--u)); object-fit: contain; }
   .figma-icon { width: calc(24 * var(--u)); height: calc(24 * var(--u)); object-fit: contain; }
   .status-icon { width: calc(9 * var(--u)); height: calc(9 * var(--u)); border-radius: 50%; background: #6ad87c; }
-  .wordmark { bottom: calc(10 * var(--u)); }
+  .wordmark { bottom: 10px; }
   .hero-marquee {
     position: relative;
     z-index: 3;
@@ -1771,4 +1771,27 @@ button.card, a.card { cursor: pointer; }
 /* Center the visible Cyrillic letterforms within the mobile name strip. */
 @media (width < 600px) {
   .hero-marquee-name { display: inline-block; transform: translateY(-1.5px); }
+}
+
+/* Authored one-line / two-line SVGs share an exact 10px hero bottom gap. */
+.hero .wordmark { bottom: 10px; height: auto; }
+@media (min-width: 1280px) {
+  /* Grow around the head's bottom center, preserving its gap above the copy. */
+  .hero::after { transform: scale(1.125); transform-origin: center bottom; }
+}
+
+/* Keep the former 2172:724 artboard and map the new, pre-cropped export
+   to the same visible key width and top edge, without stretching it. */
+.footer-keycaps { aspect-ratio: 3; }
+.footer-keycaps > img {
+  position: absolute;
+  width: 93.153523%;
+  height: auto;
+  left: 3.267051%;
+  top: 4.189337%;
+}
+@media (600px <= width < 1280px) {
+  /* The supplied PNG ends at the lower cut: keep that edge at the footer
+     when the tablet crop reveals more of the former artboard. */
+  .footer-keycaps > img { top: auto; bottom: min(23.536378%, clamp(28px, 4vw, 58px)); }
 }

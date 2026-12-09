@@ -300,18 +300,6 @@ for (const key of ["ui/signature", "ui/signature-end"]) {
 }
 document.querySelector("#home-footer").prepend(footer);
 
-const wordmark = makeImage("ui/title", "Digital designer");
-if (wordmark) {
-  const picture = document.createElement("picture");
-  const source = document.createElement("source");
-  source.media = "(max-width: 599px)";
-  source.srcset = "./assets/ui/blue/title-mobile.png";
-  const darkSource = document.createElement("source");
-  darkSource.media = "(min-width: 960px)";
-  darkSource.srcset = "./assets/ui/dark/title.svg";
-  picture.append(source, darkSource, wordmark);
-  document.querySelector("#wordmark").replaceChildren(picture);
-}
 if (assets["ui/tabs"]) document.querySelector(".tabs").classList.add("has-tabs");
 
 const hero = document.querySelector(".hero");
@@ -443,6 +431,7 @@ if (loader) {
   if (heroAvatar) heroAvatar.src = "./assets/optimized/hero-head-beanie.webp";
   const readyToShow = Promise.all([
     document.fonts.load('500 16px "Golos Text"').catch(() => undefined),
+    document.fonts.load('400 16px "Bebas Neue"').catch(() => undefined),
     ...heroImages.map(image => image.decode().catch(() => undefined)),
     ...(heroAvatar ? [heroAvatar.decode().catch(() => undefined)] : []),
   ]);
