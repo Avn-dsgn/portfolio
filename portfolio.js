@@ -133,13 +133,17 @@ function buildCards(name, background = false) {
       art.loading = position < firstRowSize ? "eager" : "lazy";
       art.decoding = "async";
       art.fetchPriority = background || name === "identity" ? "low" : position < firstRowSize ? "high" : "low";
-      const responsive = name === "identity" && window.portfolioResponsiveAssets?.[key];
+      const thumbnail = window.portfolioThumbnailAssets?.[key];
+      const responsive = name === "identity" ? window.portfolioResponsiveAssets?.[key] : thumbnail?.srcset;
       if (responsive) {
-        art.sizes = "(max-width: 599px) calc(100vw - 20px), (max-width: 1279px) calc((100vw - 30px) / 2), calc((100vw - 40px) / 3)";
+        const phoneSizes = name === "posters" || name === "banners"
+          ? "(max-width: 359px) calc(100vw - 20px), (max-width: 599px) calc((100vw - 30px) / 2)"
+          : "(max-width: 599px) calc(100vw - 20px)";
+        art.sizes = phoneSizes + ", (min-width: 960px) and (max-width: 1279px) and (orientation: landscape) calc((100vw - 40px) / 3), (max-width: 1279px) calc((100vw - 30px) / 2), calc((100vw - 40px) / 3)";
       }
       const sourceUrl = name === "identity"
         ? assets[key]
-        : `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg`;
+        : thumbnail?.src ?? `./assets/${compactImages ? "thumbs-small" : "thumbs"}/${key}.jpg`;
       // Build the gallery's geometry now, but reserve the initial connection
       // for the hero. The nearby-media observer activates these after it opens.
       if (name === "identity" && document.querySelector("#site-loader") && !document.documentElement.classList.contains("is-ready")) {
@@ -273,10 +277,13 @@ async function selectCategory(next) {
   requestedCategory = next;
   if (next === category && works.children.length) return;
   for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.category === next));
-  // Keep the previous cards until the first visible row is decoded.
+  // Keep the previous cards briefly while the first row decodes, but don't
+  // leave the category stuck if a thumbnail stalls on a slow connection.
   ensureCards(next);
   cardCache.get(next).slice(0, innerWidth < 600 ? 1 : compactImages ? 2 : 3).forEach(card => { const image = card.querySelector("img"); if (image) image.fetchPriority = "high"; });
-  await ready.get(next);
+  let deadline;
+  await Promise.race([ready.get(next), new Promise(resolve => { deadline = setTimeout(resolve, 1500); })]);
+  clearTimeout(deadline);
   if (requestedCategory !== next) return;
   category = next;
   showWorks();
